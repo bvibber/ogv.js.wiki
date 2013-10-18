@@ -15,6 +15,8 @@
 * Workers: yes (test me)
 * Transferable: yes (test me)
 
+# Status
+
 Currently everything runs on the UI thread and maxes out one of 4 CPU cores with unacceptable performance. Colorspace conversion and drawing are slowed down by the limited old CanvasPixelArray interface, which on other browsers is replaced by Uint8ClampedArray which integrates with Arraybuffer.
 
 Moving colorspace conversion and drawing to WebGL should significantly reduce total CPU usage.
