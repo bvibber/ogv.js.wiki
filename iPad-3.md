@@ -28,3 +28,5 @@ Moving decoding to a Worker should split some of the work between the two availa
 # Testing
 
 CPU usage can be measured by firing up Instruments from Xcode and reattaching it to the Safari process. Need to confirm this works smoothly and can report per-core info.
+
+Safari web contents can be debugged remotely via Safari on a Mac; but like on OS X opening the debugger seems to disable the JIT and really slows down execution.
