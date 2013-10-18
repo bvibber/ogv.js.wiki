@@ -2,7 +2,7 @@
 
 * CPU: 2.3 GHz Intel Core i7
 * CPU ISA: x64-64
-* CPU cores: 4, plus HT
+* CPU cores: 4
 * OS: Max OS X 10.9
 * Browser: Safari 7
 
