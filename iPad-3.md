@@ -15,7 +15,15 @@
 * Workers: yes (test me)
 * Transferable: yes (test me)
 
+# Status
+
 Currently performance is too slow on all of my iOS test devices including the iPad 3 -- test me on upcoming armv8-based devices!
+
+Since everything runs on the UI thread right now, we're maxing out one of 2 available CPU cores.
+
+Since WebGL is not available on iOS without jailbreaking, we have to keep doing colorspace conversion and drawing on the CPU.
+
+Moving decoding to a Worker should split some of the work between the two available CPU cores.
 
 # Testing
 
