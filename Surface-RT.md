@@ -2,7 +2,7 @@
 
 * SoC: Nvidia Tegra 3
 * CPU ISA: armv7
-* CPU cores: 4
+* CPU cores: 4, max 1.30 GHz
 * OS: Windows RT 8.1
 * Browser: Internet Explorer 11
 
