@@ -1,0 +1,22 @@
+# Device specs
+
+* SoC: Apple A5X
+* CPU ISA: armv7
+* CPU cores: 2
+* OS: iOS 7.0.2
+* Browser: Safari
+
+# Browser features
+
+* Uint8ClampedArray: yes
+* Uint32Array view on top of CanvasImageData buffer: yes
+* Web audio: yes (but must start audio from a user input event)
+* WebGL: no
+* Workers: yes (test me)
+* Transferable: yes (test me)
+
+Currently performance is too slow on all of my iOS test devices including the iPad 3 -- test me on upcoming armv8-based devices!
+
+# Testing
+
+CPU usage can be measured by firing up Instruments from Xcode and reattaching it to the Safari process. Need to confirm this works smoothly and can report per-core info.
