@@ -15,9 +15,11 @@
 * Workers: yes (test me)
 * Transferable: yes (test me)
 
-Currently everything runs on the UI thread and maxes out one of 4 CPU cores with unacceptable performance. Moving colorspace conversion and drawing to WebGL, and decoding to a Worker, should help distribute work better.
+Currently everything runs on the UI thread and maxes out one of 4 CPU cores with unacceptable performance. Colorspace conversion and drawing are slowed down by the limited old CanvasPixelArray interface, which on other browsers is replaced by Uint8ClampedArray which integrates with Arraybuffer.
 
-Full multi-core decoding would make better use of the CPUs but may not be feasible in the emscripten model.
+Moving colorspace conversion and drawing to WebGL should significantly reduce total CPU usage.
+
+Moving decoding to a worker should help distribute CPU usage between cores slightly better. Full multi-core decoding would make much better use of the CPU cores but may not be feasible in the emscripten model.
 
 # Testing
 
