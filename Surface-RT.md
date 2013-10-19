@@ -13,7 +13,7 @@
 * Web audio: no (consider Flash fallback)
 * WebGL: yes (test me)
 * Workers: yes (test me)
-* Transferable: yes (test me)
+* Transferable: yes BUT does not work for ArrayBuffer!
 
 # Status
 
