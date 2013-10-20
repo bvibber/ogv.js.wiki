@@ -1,0 +1,4 @@
+* Currently the smallest transcodes we're producing on Commons are 360p for .webm and 480p for .ogv; the framerate appears unchanged from the original.
+* On desktop, 360p generally performs well and 480p may depending on the machine and browser. 360 is about half the pixels.
+* On mobile, 360p videos are still generally too slow. Generally I've only hit decode framerate targets on iOS with 240p or smaller, especially at 15fps... we don't produce transcodes that small, so it's only been successful with smaller files, usually older ones (newer ones are mostly 640x480 or HD sources)
+* High framerates increase the number of pixels that have to be processed significantly; should we consider transcodes with decimated framerates?
