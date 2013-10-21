@@ -19,7 +19,7 @@
 
 Performance is pretty awesome on Safari 7 on the MBP.
 
-Worker threads would be nice to make the UI thread smoother, but won't improve playback speed.
+Worker threads would be nice to make the UI thread smoother, but won't improve playback speed for most files.
 
 # Testing
 
