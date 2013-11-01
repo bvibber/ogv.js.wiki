@@ -17,7 +17,7 @@
 
 # Status
 
-Currently performance is too slow on all of my iOS test devices including the iPad 3 -- test me on upcoming armv8-based devices!
+Currently performance is too slow on all of my 32-bit iOS test devices including the iPad 3 -- it's more promising on the [64-bit iPhone 5s](https://github.com/brion/ogv.js/wiki/iPhone-5s)
 
 Since everything runs on the UI thread right now, we're maxing out one of 2 available CPU cores.
 
