@@ -10,7 +10,7 @@
 
 * Uint8ClampedArray: yes
 * Uint32Array view on top of CanvasImageData buffer: yes
-* Web audio: yes (but must start audio from a user input event?)
+* Web audio: yes (but must start audio from a user input event)
 * WebGL: no
 * Workers: yes (test me)
 * Transferable: yes (test me)
@@ -19,7 +19,7 @@
 
 Video decode performance is surprisingly good -- the 640x360 'Jarry' metro video hits the decode speed target and looks very pretty. Larger videos run too slow.
 
-However, I had to blacklist audio decoding as I was seeing a hang similar to that seen on Mac OS X Safari 6.0... Oddly I hadn't seen this hang on other iOS devices, possibly it only happens if you device is fast enough. :P
+Have worked around the arm64 Vorbis audio decoding bug by upgrading to emscripten-fastcomp.
 
 Since everything runs on the UI thread right now, we're coming close to maxing out one of 2 available CPU cores.
 
