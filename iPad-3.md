@@ -17,15 +17,15 @@
 
 # Status
 
-Currently performance is too slow on all of my 32-bit iOS test devices including the iPad 3 -- it's more promising on the [64-bit iPhone 5s](https://github.com/brion/ogv.js/wiki/iPhone-5s)
+Currently video performance is too slow on all of my 32-bit iOS test devices including the iPad 3 -- it's more promising on the [64-bit iPhone 5s](https://github.com/brion/ogv.js/wiki/iPhone-5s)
 
-Even for pure audio files we're getting choppy output on this and slower devices; may need to optimize further or adjust buffer sizes.
+For pure audio files we're getting pretty good output now, but may want to tune the buffer sizes to balance soothness and sync.
 
 Since everything runs on the UI thread right now, we're maxing out one of 2 available CPU cores.
 
 Since WebGL is not available on iOS without jailbreaking, we have to keep doing colorspace conversion and drawing on the CPU.
 
-Moving decoding to a Worker should split some of the work between the two available CPU cores.
+Moving decoding to a Worker should split some of the work between the two available CPU cores; that _might_ be enough to get 160p videos playing smooth enough, but maybe not.
 
 # Testing
 
