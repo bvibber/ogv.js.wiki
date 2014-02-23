@@ -17,9 +17,9 @@
 
 # Status
 
-Video decode performance is surprisingly good -- the 640x360 'Jarry' metro video hits the decode speed target and looks very pretty. Larger videos run too slow.
+Video decode performance is surprisingly good -- the 640x360 'Jarry' metro video hits the decode speed target and looks very pretty. Larger videos run too slow. 160p videos run pretty smoothly without disrupting audio much; sweet spot may be somewhere in the middle.
 
-Have worked around the arm64 Vorbis audio decoding bug by upgrading to emscripten-fastcomp.
+Have worked around the arm64 Vorbis audio decoding bug by upgrading to emscripten-fastcomp. Audio now plays since we set up audio in a playback handler, though the exact details may need munging.
 
 Since everything runs on the UI thread right now, we're coming close to maxing out one of 2 available CPU cores.
 
