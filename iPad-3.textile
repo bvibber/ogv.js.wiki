@@ -21,11 +21,11 @@ Currently video performance is too slow on all of my 32-bit iOS test devices inc
 
 For pure audio files we're getting pretty good output now, but may want to tune the buffer sizes to balance soothness and sync.
 
-Since everything runs on the UI thread right now, we're maxing out one of 2 available CPU cores.
+Since everything runs on the UI thread right now, we're maxing out one of 2 available CPU cores for video.
 
 Since WebGL is not available on iOS without jailbreaking, we have to keep doing colorspace conversion and drawing on the CPU.
 
-Moving decoding to a Worker should split some of the work between the two available CPU cores; that _might_ be enough to get 160p videos playing smooth enough, but maybe not.
+Moving decoding to a Worker should split some of the work between the two available CPU cores; that _might_ be enough to get 160p videos playing smooth enough, but maybe not. It's right on the edge.
 
 # Testing
 
