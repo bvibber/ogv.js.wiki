@@ -20,4 +20,4 @@ Vorbis thread                [vorbis]                          [vorbis]
 
 This will require having separate emscripten programs for the demuxer, the theora decoder, and the vorbis decoder, and data will have to be copied out of the heaps. This may or may not be a win overall, but could be interesting to try.
 
-It may also be possible to parallelize the YUV conversion by splitting the picture in half and giving half to each of two worker threads. Again, not sure if this would be worth the overhead, but it could help.
+It may also be possible to parallelize the YUV conversion by splitting the picture in half and giving half to each of two worker threads. Again, not sure if this would be worth the overhead, but it could help. However this means copying data outside of the CanvasPixelArrays on IE and could get messy... avoid.
