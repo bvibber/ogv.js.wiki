@@ -37,3 +37,5 @@ Roughly the same should be doable with Stage3d, Flash's weird cousin of OpenGL E
 But how to convert the shader code?
 
 Would it make more sense to move the GL layer to C code? Does Crossbridge include a GLSL shader compiler for compatibility, or are you expected to rewrite your shaders?
+
+https://github.com/adobe/glsl2agal may help.
