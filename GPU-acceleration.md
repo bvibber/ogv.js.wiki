@@ -14,7 +14,9 @@ Drawing an RGB image is fairly "easy": upload it as an RGB or RGBA texture, and 
 
 Doing YCbCr conversion at the same time means uploading three textures -- one for each source color plane -- and having the fragment shader sample all three, perform the necessary arithmetic, and output an RGB triple. This math goes *much faster* on the GPU than on the CPU, in large part because we're able to run a lot of compute units in parallel.
 
-## Internet Explorer 11
+## Internet Explorer 11 (obsolete)
+
+This section is obsolete, as IE 11 Update 1 adds luminance-mode textures and this code has been removed. For historical interest:
 
 To minimize copying of data, my initial attempt used 'luminance'-mode textures: taking one byte per pixel from the source buffer and translating that straight to brightness figures. However, IE 11's WebGL implementation only supports RGB and RGBA textures... copying the color data out of packed 1-byte-per-pixel buffers into 4-byte-per-pixel buffers is expensive, especially on IE where copying typed arrays with 'set' or the copy constructor is slow.
 
@@ -26,16 +28,12 @@ It's kind of crazy, but it seems to work and doesn't require futzing about with 
 
 Safari on Mac OS X supports WebGL as a developer option, but is not enabled by default. With it on, the WebGL drawing mode works great.
 
-Safari on iOS has WebGL disabled, and no way to turn it on without jailbreaking your device. This is maddening, as WebGL support is in there and *is actually enabled for HTML5 content in iAds*. Unfortunately we're just web content, not in-app advertisements, so we have no value to Apple. :P
-
-Default-on WebGL support may or may not come to Safari in the future. This would be really nice, as it would provide a noticeable boost to drawing speed.
+Safari on iOS 8 has WebGL enabled, and it works beautifully.
 
 # Flash
 
-Roughly the same should be doable with Stage3d, Flash's weird cousin of OpenGL ES... the same channel-packing trick will be needed.
+Roughly the same is doable with Stage3d, Flash's weird cousin of OpenGL ES... did some early experimentation with it. The same channel-packing trick was needed as for old versions of IE.
 
-But how to convert the shader code?
+Shaders were converted with https://github.com/adobe/glsl2agal
 
-Would it make more sense to move the GL layer to C code? Does Crossbridge include a GLSL shader compiler for compatibility, or are you expected to rewrite your shaders?
-
-https://github.com/adobe/glsl2agal may help.
+Stage3d didn't perform well, was buggy, and scaled poorly, so dumped it.
