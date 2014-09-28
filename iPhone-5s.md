@@ -3,7 +3,7 @@
 * SoC: Apple A7
 * CPU ISA: armv8
 * CPU cores: 2
-* OS: iOS 7.0.3
+* OS: iOS 8.0.2
 * Browser: Safari
 
 # Browser features
@@ -11,7 +11,7 @@
 * Uint8ClampedArray: yes
 * Uint32Array view on top of CanvasImageData buffer: yes
 * Web audio: yes (but must start audio from a user input event)
-* WebGL: no
+* WebGL: yes
 * Workers: yes (test me)
 * Transferable: yes (test me)
 
@@ -21,11 +21,7 @@ Video decode performance is surprisingly good -- the 640x360 'Jarry' metro video
 
 Have worked around the arm64 Vorbis audio decoding bug by upgrading to emscripten-fastcomp. Audio now plays since we set up audio in a playback handler, though the exact details may need munging.
 
-Since everything runs on the UI thread right now, we're coming close to maxing out one of 2 available CPU cores.
-
-Since WebGL is not available on iOS without jailbreaking, we have to keep doing colorspace conversion and drawing on the CPU.
-
-Moving decoding to a Worker should split some of the work between the two available CPU cores.
+WebGL drawing reduces colorspace conversion overhead enough that 480p plays as well.
 
 # Testing
 
