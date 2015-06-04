@@ -45,3 +45,20 @@ Ideally these should be isolated worker threads, but for debugging it may be eas
 Moving data in/out of emscripten requires at least one copy in most cases; at least two to go between threads.
 
 Moving data between threads requires either a copy or a transfer; transfers are not yet supported in IE or Edge. :(
+
+
+# Demux interface
+
+* codecjs_demuxer_init(demuxer)
+* codecjs_demuxer_start_seek(demuxer, targetms)
+* codecjs_demuxer_start_decode(demuxer)
+* codecjs_demuxer_buffer(demuxer, buffer, buflen)
+* codecjs_demuxer_process(demuxer)
+* codecjs_demuxer_is_metadata_ready(demuxer) : bool
+* codecjs_demuxer_get_current_timestamp(demuxer) : long
+* codecjs_demuxer_get_stream_count(demuxer) : int
+* codecjs_demuxer_get_stream_type(demuxer, stream_index) : string
+* codecjs_demuxer_get_stream_packet(demuxer, stream_index, out packet) : CodecJSPacket
+* codecjs_demuxer_destroy(demuxer)
+
+# 
