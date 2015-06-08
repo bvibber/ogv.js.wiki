@@ -6,11 +6,12 @@
 * problem: we don't report frame rate (can't rely on it existing in webm)
 * problem: audio not yet working
 * problem: we don't report audio timestamps properly?
+* problem: webm demuxing super slow on IE (from extra copies?)
 
 # Second stage
 
 * kill fps as a fixed quantity
-** replace with presentation timestamps and a dynamic rate monitor for stats
+ * replace with presentation timestamps and a dynamic rate monitor for stats
 
 # Third stage
 
