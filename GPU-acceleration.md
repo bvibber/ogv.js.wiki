@@ -16,7 +16,7 @@ Doing YCbCr conversion at the same time means uploading three textures -- one fo
 
 ## Internet Explorer 11
 
-*Note that IE 11 Update 1 adds luminance-mode and alpha-mode textures, but very inefficiently, so this workaround is still used on IE and Edge for performance reasons as of July 2015.*
+*Note that IE 11 Update 1 adds luminance-mode and alpha-mode textures, but [very inefficiently](https://connect.microsoft.com/IE/feedbackdetail/view/1579209/webgl-teximage2d-much-slower-on-alpha-or-luminance-texture-than-rgba-of-same-size-data), so this workaround is still used on IE and Edge for performance reasons as of July 2015.*
 
 To minimize copying of data, my initial attempt used 'luminance'-mode textures: taking one byte per pixel from the source buffer and translating that straight to brightness figures. However, IE 11's WebGL implementation only supports RGB and RGBA textures... copying the color data out of packed 1-byte-per-pixel buffers into 4-byte-per-pixel buffers is expensive, especially on IE where copying typed arrays with 'set' or the copy constructor is slow.
 
