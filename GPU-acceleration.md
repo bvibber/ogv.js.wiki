@@ -14,9 +14,9 @@ Drawing an RGB image is fairly "easy": upload it as an RGB or RGBA texture, and 
 
 Doing YCbCr conversion at the same time means uploading three textures -- one for each source color plane -- and having the fragment shader sample all three, perform the necessary arithmetic, and output an RGB triple. This math goes *much faster* on the GPU than on the CPU, in large part because we're able to run a lot of compute units in parallel.
 
-## Internet Explorer 11 (obsolete)
+## Internet Explorer 11
 
-This section is obsolete, as IE 11 Update 1 adds luminance-mode textures and this code has been removed. For historical interest:
+*Note that IE 11 Update 1 adds luminance-mode and alpha-mode textures, but very inefficiently, so this workaround is still used on IE and Edge for performance reasons as of July 2015.*
 
 To minimize copying of data, my initial attempt used 'luminance'-mode textures: taking one byte per pixel from the source buffer and translating that straight to brightness figures. However, IE 11's WebGL implementation only supports RGB and RGBA textures... copying the color data out of packed 1-byte-per-pixel buffers into 4-byte-per-pixel buffers is expensive, especially on IE where copying typed arrays with 'set' or the copy constructor is slow.
 
@@ -26,7 +26,7 @@ It's kind of crazy, but it seems to work and doesn't require futzing about with 
 
 ## Safari
 
-Safari on Mac OS X supports WebGL as a developer option, but is not enabled by default. With it on, the WebGL drawing mode works great.
+Safari on Mac OS X now supports WebGL by default; on some older versions it's available as a developer option, but is not enabled by default. With it on, the WebGL drawing mode works great.
 
 Safari on iOS 8 has WebGL enabled, and it works beautifully.
 
