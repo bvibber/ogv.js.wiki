@@ -41,11 +41,11 @@
 | MediaElement function                  | Implementation Status  | Notes                        |
 | -------------------------------------  | :--------------------: | ---------------------------- |
 | HTMLMediaElement.addTextTrack()        | X                      |                              |
-| HTMLMediaElement.canPlayType()
-| HTMLMediaElement.fastSeek()
-| HTMLMediaElement.load()
-| HTMLMediaElement.pause()
-| HTMLMediaElement.play()
+| HTMLMediaElement.canPlayType()         | √
+| HTMLMediaElement.fastSeek()            | X
+| HTMLMediaElement.load()                | ≈ | Load should also reset a player, but it seems that it cannot do that yet
+| HTMLMediaElement.pause()               | √
+| HTMLMediaElement.play()                | √
 | 
 
 https://html.spec.whatwg.org/multipage/embedded-content.html#mediaevents
