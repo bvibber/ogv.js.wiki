@@ -27,7 +27,7 @@
 | HTMLMediaElement.seekable              | ≈ | Stub ? [should work as is? double-check this]
 | HTMLMediaElement.seeking               | ? | easy to implement, do it
 | HTMLMediaElement.src                   | √ | Setter does not work to reset the state of the player ? |
-| HTMLMediaElement.srcObject             | X | -> MSE emulation
+| HTMLMediaElement.srcObject             | X | -> MSE emulation, stub as null
 | HTMLMediaElement.textTracks            | X | stub this out, no subtitles yet
 | HTMLMediaElement.videoTracks           | X | requires TrackList, VideoTracks classes. not too hard
 | HTMLMediaElement.volume                | X | implement me!
