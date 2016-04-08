@@ -52,25 +52,25 @@ https://html.spec.whatwg.org/multipage/embedded-content.html#mediaevents
 
 | MediaElement events                  | Implementation Status  | Notes                        |
 | -----------------------------------  | :--------------------: | ---------------------------- |
-| loadstart | | networkState
-| progress | | networkState
-| suspend | | networkState
-| abort | | networkState
-| emptied | | networkState
-| stalled | | networkState
+| loadstart | | networkState / stub an unused handler for now
+| progress | | networkState / stub an unused handler for now
+| suspend | | networkState / stub an unused handler for now
+| abort | | networkState / stub an unused handler for now
+| emptied | | networkState / stub an unused handler for now
+| stalled | | networkState / stub an unused handler for now
 | loadedmetadata | √ | readyState
-| loadeddata | ? | readyState
-| canplay | ? | readyState
-| canplaythrough | ? | readyState
-| playing | ? | readyState
-| waiting | ? | readyState
-| seeking |
-| seeked |
+| loadeddata | ? | readyState / fakestub this after loadedmetadata?
+| canplay | ? | readyState / fakestub this after loadedmetadata?
+| canplaythrough | ? | readyState / fakestub this after loadedmetadata?
+| playing | ? | readyState (after recovering from stall) / stub an unused handler for now
+| waiting | ? | readyState / stub an unused handler for now
+| seeking | | should be easy
+| seeked | | should be easy
 | ended | √
-| durationchange |
-| timeupdate | X |
-| play | 
-| pause |
-| ratechange |
-| resize
-| volumechange |
+| durationchange | | should be easy
+| timeupdate | X | yeah finish this one!
+| play | √?
+| pause | √?
+| ratechange | | stub an unused handler
+| resize | | should be easy
+| volumechange | | should be easy
