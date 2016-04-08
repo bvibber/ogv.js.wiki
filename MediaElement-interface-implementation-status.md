@@ -32,7 +32,7 @@
 | HTMLMediaElement.videoTracks           | X | requires TrackList, VideoTracks classes. not too hard
 | HTMLMediaElement.volume                | X | implement me!
 | HTMLVideoElement.height                | X | check this?
-| HTMLVideoElement.poster                | ≈ | Stub ?
+| HTMLVideoElement.poster                | ≈ | double-check this works reliably
 | HTMLVideoElement.videoHeight           | √
 | HTMLVideoElement.videoWidth            | √
 | HTMLVideoElement.width                 | X | check this?
