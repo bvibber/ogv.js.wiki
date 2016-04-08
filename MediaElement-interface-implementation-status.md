@@ -1,48 +1,48 @@
 
 | MediaElement property                  | Implementation Status  | Notes                        |
 | -------------------------------------  | :--------------------: | ---------------------------- |
-| HTMLMediaElement.audioTracks           | X                      |                              |
-| HTMLMediaElement.autoplay              | X                      |                              |
+| HTMLMediaElement.audioTracks           | X                      | needs TrackList, AudioTrack-like classes                             |
+| HTMLMediaElement.autoplay              | X                      | r/w, can stub                |
 | HTMLMediaElement.buffered              | ≈                      | Stub ?                       |
-| HTMLMediaElement.controller            | X 
-| HTMLMediaElement.controls              | X
-| HTMLMediaElement.crossOrigin           | X
-| HTMLMediaElement.currentSrc            | X
+| HTMLMediaElement.controller            | X | stub it out; not impleented in most browsers
+| HTMLMediaElement.controls              | X | stub this out for now, implement for reals later
+| HTMLMediaElement.crossOrigin           | X | should just implement this for realsies?
+| HTMLMediaElement.currentSrc            | X | easy to implement, do it
 | HTMLMediaElement.currentTime           | √
-| HTMLMediaElement.defaultMuted          | X
-| HTMLMediaElement.defaultPlaybackRate   | X
-| HTMLMediaElement.disableRemotePlayback | X
+| HTMLMediaElement.defaultMuted          | X | easy to implement, do it
+| HTMLMediaElement.defaultPlaybackRate   | X | easy to implement, do it
+| HTMLMediaElement.disableRemotePlayback | X | ??
 | HTMLMediaElement.duration              | √
 | HTMLMediaElement.ended                 | √
-| HTMLMediaElement.error                 | X
-| HTMLMediaElement.loop                  | X
-| HTMLMediaElement.mediaGroup            | X
-| HTMLMediaElement.muted                 | √
-| HTMLMediaElement.networkState          | X
+| HTMLMediaElement.error                 | X | stub it
+| HTMLMediaElement.loop                  | X | stub it
+| HTMLMediaElement.mediaGroup            | X | not implemented in most browsers, check the stub status
+| HTMLMediaElement.muted                 | √ 
+| HTMLMediaElement.networkState          | X | stub it, do for reals later
 | HTMLMediaElement.paused                | √
-| HTMLMediaElement.playbackRate          | X
+| HTMLMediaElement.playbackRate          | X | stub it for now (r/o at 1.0)
 | HTMLMediaElement.played                | ?
-| HTMLMediaElement.preload               | X
-| HTMLMediaElement.readyState            | X
-| HTMLMediaElement.seekable              | ≈ | Stub ?
-| HTMLMediaElement.seeking               | ? |
+| HTMLMediaElement.preload               | X | stub
+| HTMLMediaElement.readyState            | X | should probably implement for realsies
+| HTMLMediaElement.seekable              | ≈ | Stub ? [should work as is? double-check this]
+| HTMLMediaElement.seeking               | ? | easy to implement, do it
 | HTMLMediaElement.src                   | √ | Setter does not work to reset the state of the player ? |
-| HTMLMediaElement.srcObject             | X
-| HTMLMediaElement.textTracks            | X
-| HTMLMediaElement.videoTracks           | X
-| HTMLMediaElement.volume                | X
-| HTMLVideoElement.height                | X
+| HTMLMediaElement.srcObject             | X | -> MSE emulation
+| HTMLMediaElement.textTracks            | X | stub this out, no subtitles yet
+| HTMLMediaElement.videoTracks           | X | requires TrackList, VideoTracks classes. not too hard
+| HTMLMediaElement.volume                | X | implement me!
+| HTMLVideoElement.height                | X | check this?
 | HTMLVideoElement.poster                | ≈ | Stub ?
 | HTMLVideoElement.videoHeight           | √
 | HTMLVideoElement.videoWidth            | √
-| HTMLVideoElement.width                 | X
+| HTMLVideoElement.width                 | X | check this?
 
 
 | MediaElement function                  | Implementation Status  | Notes                        |
 | -------------------------------------  | :--------------------: | ---------------------------- |
-| HTMLMediaElement.addTextTrack()        | X                      |                              |
+| HTMLMediaElement.addTextTrack()        | X                      | stub/throw                              |
 | HTMLMediaElement.canPlayType()         | √
-| HTMLMediaElement.fastSeek()            | X
+| HTMLMediaElement.fastSeek()            | X | implement me as shim over currentTime setter; implement right later
 | HTMLMediaElement.load()                | ≈ | Load should also reset a player, but it seems that it cannot do that yet
 | HTMLMediaElement.pause()               | √
 | HTMLMediaElement.play()                | √
