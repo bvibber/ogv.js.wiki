@@ -1,10 +1,10 @@
 
 | MediaElement property                  | Implementation Status  | Notes                        |
 | -------------------------------------  | :--------------------: | ---------------------------- |
-| HTMLMediaElement.audioTracks           | X                      | needs TrackList, AudioTrack-like classes                             |
-| HTMLMediaElement.autoplay              | X                      | r/w, can stub                |
-| HTMLMediaElement.buffered              | ≈                      | Stub ?                       |
-| HTMLMediaElement.controller            | X | stub it out; not impleented in most browsers
+| HTMLMediaElement.audioTracks           | X                      | needs TrackList, AudioTrack-like classes. Should be easy, do it. |
+| HTMLMediaElement.autoplay              | X                      | stub as r/o false            |
+| HTMLMediaElement.buffered              | ≈                      | Check me?                       |
+| HTMLMediaElement.controller            | X | stub it out; not actually implemented in most browsers
 | HTMLMediaElement.controls              | X | stub this out for now, implement for reals later
 | HTMLMediaElement.crossOrigin           | X | should just implement this for realsies?
 | HTMLMediaElement.currentSrc            | X | easy to implement, do it
