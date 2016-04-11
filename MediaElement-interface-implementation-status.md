@@ -1,10 +1,10 @@
 
 | MediaElement property                  | Implementation Status  | Notes                        |
 | -------------------------------------  | :--------------------: | ---------------------------- |
-| HTMLMediaElement.audioTracks           | X                      | needs TrackList, AudioTrack-like classes. Should be easy, do it. |
+| HTMLMediaElement.audioTracks           | X                      | not implemented? leave out for now |
 | HTMLMediaElement.autoplay              | X                      | stub as r/o false            |
-| HTMLMediaElement.buffered              | ≈                      | Check me?                       |
-| HTMLMediaElement.controller            | X | stub it out; not actually implemented in most browsers
+| HTMLMediaElement.buffered              | ≈                      | semi-working but lies                       |
+| HTMLMediaElement.controller            | X | not implemented? leave out for now
 | HTMLMediaElement.controls              | X | stub this out for now, implement for reals later
 | HTMLMediaElement.crossOrigin           | X | should just implement this for realsies?
 | HTMLMediaElement.currentSrc            | X | easy to implement, do it
@@ -28,8 +28,8 @@
 | HTMLMediaElement.seeking               | ? | easy to implement, do it
 | HTMLMediaElement.src                   | √ | Setter does not work to reset the state of the player ? |
 | HTMLMediaElement.srcObject             | X | -> MSE emulation, stub as null
-| HTMLMediaElement.textTracks            | X | stub this out, no subtitles yet
-| HTMLMediaElement.videoTracks           | X | requires TrackList, VideoTracks classes. not too hard
+| HTMLMediaElement.textTracks            | X | not implemented? leave out for now
+| HTMLMediaElement.videoTracks           | X | not implemented? leave out for now
 | HTMLMediaElement.volume                | X | implement me!
 | HTMLVideoElement.height                | X | check this?
 | HTMLVideoElement.poster                | ≈ | double-check this works reliably
@@ -40,7 +40,7 @@
 
 | MediaElement function                  | Implementation Status  | Notes                        |
 | -------------------------------------  | :--------------------: | ---------------------------- |
-| HTMLMediaElement.addTextTrack()        | X                      | stub/throw                              |
+| HTMLMediaElement.addTextTrack()        | X                      | not implemented? leave out for now |
 | HTMLMediaElement.canPlayType()         | √
 | HTMLMediaElement.fastSeek()            | X | implement me as shim over currentTime setter; implement right later
 | HTMLMediaElement.load()                | ≈ | Load should also reset a player, but it seems that it cannot do that yet
