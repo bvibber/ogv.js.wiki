@@ -62,15 +62,15 @@
 * isHeader: boolean
 * isKey: boolean
 
-
-# Classes
-
-## OGVDemuxerTrack
+## OGVTrackInfo
 * type:string
  * "audio", "video"
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
-* packets:OGVPacketQueue
+
+todo: add metadata info?
+
+# Classes
 
 ## OGVPacketQueue
 
@@ -83,19 +83,33 @@
  * throws if no packets available
 * push(packet:OGVPacket)
 
-## OGVDemuxer
+## OGVPacketReader
 
-* loadedMetadata: Boolean
-* duration: number
+High-level wrapper for demuxer interface, with packet queues for active tracks.
+
+* demuxer: OGVDemuxer
 * audio:OGVDemuxerTrack|null
  * merge old hasAudio/audioReady/audioCodec/audioTimestamp/dequeueAudioPacket()
 * video:OGVDemuxerTrack|null
- * merge old hasVideo/frameReady/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
+ * merge old hasVideo/frameReady/videoCodec/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
+* processing:boolean
+* seekable:boolean
+* init():Promise
+* close()
+
+## OGVDemuxer
+
+Low-level demuxer interface for format support to implement.
+
+* loadedMetadata: Boolean
+* duration: number
+* tracks: Array&lt;OGVTrackInfo>
+* onpacket: function(event:Event)|null
 * processing:boolean
 * seekable:boolean
 * init():Promise
 * process(data:ArrayBuffer):Promise&lt;more:boolean>
- * accept input data and queue up any packets found into the audio, video demuxer tracks
+ * accept input data and send any demuxed packets out via the 'packet' event
  * specify the 'more' response better, maybe replace it
 * getKeypointOffset(timeSeconds:number):Promise&lt;byteOffset:number>
 * flush():Promise
