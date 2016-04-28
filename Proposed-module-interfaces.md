@@ -1,4 +1,57 @@
-# Demuxer
+# Value types
+
+## OGVPoint
+* x: number
+* y: number
+
+## OGVSize
+* width: number
+* height: number
+
+## OGVRect
+* top: number
+* left: number
+* width: number
+* height: number
+
+## OGVVideoFormat
+
+* frameSize: OGVSize
+ * size of the raw YUV frames
+ * merge old frameWidth/frameHeight
+* cropRect: OGVRect
+ * visible area, in frameSize units
+ * merge old picX, picY, picWidth, picHeight
+* displaySize: OGVSize
+ * size to display the visible area in, in display units
+ * merge old displayWidth, displayHeight
+* chromaSubsampling: OGVPoint
+ * merge old hdec/vdec, but switch to ratios maybe?
+ * 4:4:4 -> {x: 1, y: 1}
+ * 4:2:2 -> {x: 2, y: 1}
+ * 4:1:1 -> {x: 4, y: 1}
+ * 4:2:0 -> {x: 2, y: 2}
+
+## OGVPlaneBuffer
+* bytes: UInt8Array
+* stride: number
+
+## OGVFrameBuffer
+* format: OGVVideoFormat
+* Y: OGVPlaneBuffer
+* Cb: OGVPlaneBuffer
+* Cr: OGVPlaneBuffer
+* isDuplicate: Boolean
+ * hint that frame may not need to be redrawn (used for Theora)
+
+## OGVAudioFormat
+
+* channels: number
+* rate: number
+
+## OGVAudioBuffer
+
+* Array&lt;Float32Array>
 
 ## OGVPacket
 
@@ -8,6 +61,9 @@
  * may want both
 * isHeader: boolean
 * isKey: boolean
+
+
+# Classes
 
 ## OGVDemuxerTrack
 * type:string
@@ -45,16 +101,6 @@
 * flush():Promise
 * close()
 
-# Audio
-
-## OGVAudioFormat
-
-* channels: number
-* rate: number
-
-## OGVAudioBuffer
-
-* Array&lt;Float32Array>
 
 ## OGVAudioDecoder
 
@@ -65,56 +111,6 @@
 * processAudio(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer>
 * flush():Promise
 * close():void
-
-# Video
-
-## OGVPoint
-* x: number
-* y: number
-
-## OGVSize
-* width: number
-* height: number
-
-## OGVRect
-* top: number
-* left: number
-* width: number
-* height: number
-
-## OGVVideoFormat
-
-* frameSize: OGVSize
- * size of the raw YUV frames
- * merge old frameWidth/frameHeight
-* cropRect: OGVRect
- * visible area, in frameSize units
- * merge old picX, picY, picWidth, picHeight
-* displaySize: OGVSize
- * size to display the visible area in, in display units
- * merge old displayWidth, displayHeight
-* chromaSubsampling: OGVPoint
- * merge old hdec/vdec, but switch to ratios maybe?
- * 4:4:4 -> {x: 1, y: 1}
- * 4:2:2 -> {x: 2, y: 1}
- * 4:1:1 -> {x: 4, y: 1}
- * 4:2:0 -> {x: 2, y: 2}
-
-## OGVPlaneBuffer
-* bytes: UInt8Array
-* stride: number
-* clone() : OGVPlaneBuffer
- * create a duplicate of the instance with independent buffers
-
-## OGVFrameBuffer
-* format: OGVVideoFormat
-* Y: OGVPlaneBuffer
-* Cb: OGVPlaneBuffer
-* Cr: OGVPlaneBuffer
-* isDuplicate: Boolean
- * hint that frame may not need to be redrawn (used for Theora)
-* clone(): OGVFrameBufffer
- * create a duplicate of the instance with independent buffers
 
 ## OGVVideoDecoder
 * loadedMetadata: Boolean
