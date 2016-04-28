@@ -16,13 +16,13 @@
 
 ## OGVVideoFormat
 
-* frameSize: OGVSize
+* frame: OGVSize
  * size of the raw YUV frames
  * merge old frameWidth/frameHeight
-* cropRect: OGVRect
+* crop: OGVRect
  * visible area, in frameSize units
  * merge old picX, picY, picWidth, picHeight
-* displaySize: OGVSize
+* display: OGVSize
  * size to display the visible area in, in display units
  * merge old displayWidth, displayHeight
 * chromaSubsampling: OGVPoint
