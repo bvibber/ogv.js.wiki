@@ -18,7 +18,7 @@
 
 ## OGVPacketQueue
 
-* ready:boolean
+* length:number
 * peek():OGVPacket
  * returns the next available packet without removing it from the queue
  * throws if no packets available
