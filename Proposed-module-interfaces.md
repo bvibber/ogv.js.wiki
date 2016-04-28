@@ -1,5 +1,14 @@
 # Demuxer
 
+## OGVPacket
+
+* data: ArrayBuffer
+** Uint8Array? BufferProvider?
+* timestamp: number
+** clarify whether this is start timestamp or end timestamp?
+** may want both
+* isKey: boolean
+
 ## OGVDemuxer
 
 * loadedMetadata: Boolean
