@@ -9,28 +9,32 @@
 * isHeader: boolean
 * isKey: boolean
 
+## OGVDemuxerTrack
+* codec:string
+ * "theora", "v8", "vorbis", "opus", etc
+* ready:boolean
+* peek():OGVPacket
+ * returns the next available packet without removing it from the queue
+ * throws if no packets available
+* next():OGVPacket
+ * returns the next available packet and removes it from the queue
+ * throws if no packets available
+* push(packet:OGVPacket)
+
 ## OGVDemuxer
 
 * loadedMetadata: Boolean
 * duration: number
-* hasAudio: Boolean
-* audioCodec: string|null
- * "vorbis", "opus", etc
-* audioReady: Boolean
-* audioTimestamp: number
-* hasVideo: Boolean
-* videoCodec: string|null
- * "theora", "vp8", etc
-* frameReady: Boolean
-* frameTimestamp: number
-* keyframeTimestamp: number
+* audio:OGVDemuxerTrack|null
+ * merge old hasAudio/audioReady/audioCodec/audioTimestamp/dequeueAudioPacket()
+* video:OGVDemuxerTrack|null
+ * merge old hasVideo/frameReady/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
 * processing:boolean
 * seekable:boolean
 * init():Promise
 * process(data:ArrayBuffer):Promise&lt;more:boolean>
+** accept input data and queue up any packets found into the audio, video demuxer tracks
 ** specify the 'more' response better, maybe replace it
-* dequeueVideoPacket():Promise&lt;packet:OGVPacket>
-* dequeueAudioPacket():Promise&lt;packet:OGVPacket>
 * getKeypointOffset(timeSeconds:number):Promise&lt;byteOffset:number>
 * flush():Promise
 * close()
