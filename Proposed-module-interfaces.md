@@ -10,6 +10,8 @@
 * isKey: boolean
 
 ## OGVDemuxerTrack
+* type:string
+ * "audio", "video"
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
 * packets:OGVPacketQueue
