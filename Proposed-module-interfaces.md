@@ -4,8 +4,8 @@
 
 * data: ArrayBuffer
 * timestamp: number
-** clarify whether this is start timestamp or end timestamp?
-** may want both
+ * clarify whether this is start timestamp or end timestamp?
+ * may want both
 * isHeader: boolean
 * isKey: boolean
 
@@ -33,8 +33,8 @@
 * seekable:boolean
 * init():Promise
 * process(data:ArrayBuffer):Promise&lt;more:boolean>
-** accept input data and queue up any packets found into the audio, video demuxer tracks
-** specify the 'more' response better, maybe replace it
+ * accept input data and queue up any packets found into the audio, video demuxer tracks
+ * specify the 'more' response better, maybe replace it
 * getKeypointOffset(timeSeconds:number):Promise&lt;byteOffset:number>
 * flush():Promise
 * close()
