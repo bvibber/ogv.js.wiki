@@ -3,10 +3,10 @@
 ## OGVPacket
 
 * data: ArrayBuffer
-** Uint8Array? BufferProvider?
 * timestamp: number
 ** clarify whether this is start timestamp or end timestamp?
 ** may want both
+* isHeader: boolean
 * isKey: boolean
 
 ## OGVDemuxer
@@ -27,8 +27,10 @@
 * processing:boolean
 * seekable:boolean
 * init():Promise
-* dequeueVideoPacket():Promise&lt;OGVPacket>
-* dequeueAudioPacket():Promise&lt;OGVPacket>
+* process(data:ArrayBuffer):Promise&lt;more:boolean>
+** specify the 'more' response better, maybe replace it
+* dequeueVideoPacket():Promise&lt;packet:OGVPacket>
+* dequeueAudioPacket():Promise&lt;packet:OGVPacket>
 * getKeypointOffset(timeSeconds:number):Promise&lt;byteOffset:number>
 * flush():Promise
 * close()
@@ -47,11 +49,11 @@
 ## OGVAudioDecoder
 
 * loadedMetadata : Boolean
-* audioFormat: OGVAudioFormat|null
-* audioBuffer: OGVAudioBuffer|null
+* format: OGVAudioFormat|null
 * init(): Promise
-* processHeader(buffer:ArrayBuffer):Promise&lt;ok:boolean>
-* processAudio(buffer:ArrayBuffer):Promise&lt;ok:boolean>
+* processHeader(packet:OGVPacket):Promise
+* processAudio(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer>
+* flush():Promise
 * close():void
 
 # Video
@@ -90,20 +92,27 @@
 
 ## OGVPlaneBuffer
 * bytes: UInt8Array
-** maybe use a raw buffer provider or something?
 * stride: number
+* clone() : OGVPlaneBuffer
+ * create a duplicate of the instance with independent buffers
 
 ## OGVFrameBuffer
 * format: OGVVideoFormat
 * Y: OGVPlaneBuffer
 * Cb: OGVPlaneBuffer
 * Cr: OGVPlaneBuffer
+* isDuplicate: Boolean
+ * hint that frame may not need to be redrawn (used for Theora)
+* clone(): OGVFrameBufffer
+ * create a duplicate of the instance with independent buffers
 
 ## OGVVideoDecoder
 * loadedMetadata: Boolean
-* videoFormat: OGVVideoFormat|null
-* frameBuffer: OGVFrameBuffer|null
+* format: OGVVideoFormat|null
 * init(): Promise
-* processHeader(buffer:ArrayBuffer):Promise&lt;ok:boolean>
-* processFrame(buffer:ArrayBuffer):Promise&lt;ok:boolean>
+* processHeader(packet:OGVPacket):Promise
+ * on last header packet, loadedMetadata will roll over to true and format will be filled out
+* processFrame(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer>
+ * question: is it safe to keep these around?
+* flush():Promise
 * close():void
