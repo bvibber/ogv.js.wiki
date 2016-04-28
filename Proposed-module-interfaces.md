@@ -90,9 +90,9 @@ todo: add metadata info?
 High-level wrapper for demuxer interface, with packet queues for active tracks.
 
 * demuxer: OGVDemuxer
-* audio:OGVDemuxerTrack|null
+* audio:OGVPacketQueue|null
  * merge old hasAudio/audioReady/audioCodec/audioTimestamp/dequeueAudioPacket()
-* video:OGVDemuxerTrack|null
+* video:OGVPacketQueue|null
  * merge old hasVideo/frameReady/videoCodec/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
 * processing:boolean
 * seekable:boolean
