@@ -18,9 +18,9 @@
 * processing:boolean
 * seekable:boolean
 * init():Promise
-* dequeueVideoPacket():Promise<OGVPacket>
-* dequeueAudioPacket():Promise<OGVPacket>
-* getKeypointOffset(timeSeconds:number):Promise<byteOffset:number>
+* dequeueVideoPacket():Promise&lt;OGVPacket>
+* dequeueAudioPacket():Promise&lt;OGVPacket>
+* getKeypointOffset(timeSeconds:number):Promise&lt;byteOffset:number>
 * flush():Promise
 * close()
 
@@ -33,7 +33,7 @@
 
 ## OGVAudioBuffer
 
-* Array<Float32Array>
+* Array&lt;Float32Array>
 
 ## OGVAudioDecoder
 
@@ -41,8 +41,8 @@
 * audioFormat: OGVAudioFormat|null
 * audioBuffer: OGVAudioBuffer|null
 * init(): Promise
-* processHeader(buffer:ArrayBuffer):Promise<ok:boolean>
-* processAudio(buffer:ArrayBuffer):Promise<ok:boolean>
+* processHeader(buffer:ArrayBuffer):Promise&lt;ok:boolean>
+* processAudio(buffer:ArrayBuffer):Promise&lt;ok:boolean>
 * close():void
 
 # Video
@@ -95,6 +95,6 @@
 * videoFormat: OGVVideoFormat|null
 * frameBuffer: OGVFrameBuffer|null
 * init(): Promise
-* processHeader(buffer:ArrayBuffer):Promise<ok:boolean>
-* processFrame(buffer:ArrayBuffer):Promise<ok:boolean>
+* processHeader(buffer:ArrayBuffer):Promise&lt;ok:boolean>
+* processFrame(buffer:ArrayBuffer):Promise&lt;ok:boolean>
 * close():void
