@@ -12,6 +12,10 @@
 ## OGVDemuxerTrack
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
+* packets:OGVPacketQueue
+
+## OGVPacketQueue
+
 * ready:boolean
 * peek():OGVPacket
  * returns the next available packet without removing it from the queue
