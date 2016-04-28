@@ -61,8 +61,10 @@
  * may want both
 * isHeader: boolean
 * isKey: boolean
+* trackId: number
 
 ## OGVTrackInfo
+* trackId: number
 * type:string
  * "audio", "video"
 * codec:string
