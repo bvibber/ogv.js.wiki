@@ -6,12 +6,12 @@
 * duration: number
 * hasAudio: Boolean
 * audioCodec: string|null
-** "vorbis", "opus", etc
+ * "vorbis", "opus", etc
 * audioReady: Boolean
 * audioTimestamp: number
 * hasVideo: Boolean
 * videoCodec: string|null
-** "theora", "vp8", etc
+ * "theora", "vp8", etc
 * frameReady: Boolean
 * frameTimestamp: number
 * keyframeTimestamp: number
@@ -64,25 +64,20 @@
 ## OGVVideoFormat
 
 * frameSize: OGVSize
-** size of the raw YUV frames
-** merge old frameWidth/frameHeight
+ * size of the raw YUV frames
+ * merge old frameWidth/frameHeight
 * cropRect: OGVRect
-** visible area, in frameSize units
-** merge old picX, picY, picWidth, picHeight
+ * visible area, in frameSize units
+ * merge old picX, picY, picWidth, picHeight
 * displaySize: OGVSize
-** size to display the visible area in, in display units
-** merge old displayWidth, displayHeight
+ * size to display the visible area in, in display units
+ * merge old displayWidth, displayHeight
 * chromaSubsampling: OGVPoint
-** merge old hdec/vdec, but switch to ratios maybe?
-*** 4:4:4 -> {x: 1, y: 1}
-*** 4:2:2 -> {x: 2, y: 1}
-*** 4:1:1 -> {x: 4, y: 1}
-*** 4:2:0 -> {x: 2, y: 2}
-
-## OGVVideoMetadata
-* format: OGVVideoFormat
-* fps : number|null
-* ?
+ * merge old hdec/vdec, but switch to ratios maybe?
+ * 4:4:4 -> {x: 1, y: 1}
+ * 4:2:2 -> {x: 2, y: 1}
+ * 4:1:1 -> {x: 4, y: 1}
+ * 4:2:0 -> {x: 2, y: 2}
 
 ## OGVPlaneBuffer
 * bytes: UInt8Array
