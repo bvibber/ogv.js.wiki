@@ -1,48 +1,33 @@
 # Value types
 
-## OGVPoint
-* x: number
-* y: number
+## YUVFormat
 
-## OGVSize
-* width: number
-* height: number
+-> outsourced to [yuv-buffer](https://github.com/brion/yuv-buffer) module:
 
-## OGVRect
-* top: number
-* left: number
-* width: number
-* height: number
+* width, height
+* chromaWidth, chromaHeight <- replaces old hdev/vdec
+* cropLeft, cropTop, cropWidth, cropHeight <- replaces old picX, etc
+* displayWidth, displayHeight
 
-## OGVVideoFormat
+## YUVPlane
 
-* frame: OGVSize
- * size of the raw YUV frames
- * merge old frameWidth/frameHeight
-* crop: OGVRect
- * visible area, in frameSize units
- * merge old picX, picY, picWidth, picHeight
-* display: OGVSize
- * size to display the visible area in, in display units
- * merge old displayWidth, displayHeight
-* chromaSubsampling: OGVPoint
- * merge old hdec/vdec, but switch to ratios maybe?
- * 4:4:4 -> {x: 1, y: 1}
- * 4:2:2 -> {x: 2, y: 1}
- * 4:1:1 -> {x: 4, y: 1}
- * 4:2:0 -> {x: 2, y: 2}
+-> outsourced to [yuv-buffer](https://github.com/brion/yuv-buffer) module:
 
-## OGVPlaneBuffer
 * bytes: UInt8Array
 * stride: number
 
-## OGVFrameBuffer
-* format: OGVVideoFormat
-* Y: OGVPlaneBuffer
-* Cb: OGVPlaneBuffer
-* Cr: OGVPlaneBuffer
+## YUVFrame
+
+-> outsourced to [yuv-buffer](https://github.com/brion/yuv-buffer) module:
+
+* format: YUVFormat
+* y: YUVPlane
+* u: YUVPlane
+* v: YUVPlane
+ * replace old bytesY, strideY, etc
 * isDuplicate: Boolean
  * hint that frame may not need to be redrawn (used for Theora)
+ * dunno about this one, not specced in yuv-buffer yet
 
 ## OGVAudioFormat
 
