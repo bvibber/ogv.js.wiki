@@ -153,13 +153,14 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
  * demux until next packet or end of stream
  * packet may be from any track
  * if end of input stream reached, return null and set eof
+ * invalid if already demuxing or seeking
 * demuxing: boolean
  * true if a demuxing operation is in progress
 * seek(targetTime): Promise&lt:actualTime:number>
  * seek to a keyframe point at or before the target time
  * (higher-level code will be responsible for further decoding to an exact time)
  * only valid after loaded.
- * if currently seeking, this should cancel the previous seek, rejecting its promise. (The underlying demuxer is free to load as much data as it wants though, for instance to finish loading partially-loaded index cues before going on to complete the target seek)
+ * if currently seeking or demuxing, this should cancel the previous operations, rejecting their promises. (The underlying demuxer is free to load as much data as it wants though, for instance to finish loading partially-loaded index cues before going on to complete the target seek)
  * unset eof if necessary!
 * seeking: boolean
  * true if a seek operation is in progress
