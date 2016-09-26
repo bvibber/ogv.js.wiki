@@ -167,7 +167,7 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
  * invalid if loaded
  * if using a background thread, this is the time to launch it
  * loaded, format will be filled out after successful completion
- * initial header packets provided by the demuxer in trackInfo.headers
+ * initial header packets may be provided by the demuxer in the track state, but must already have been demuxed
 * decode(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer|null>
  * decode a packet into a frame asynchronously
  * invalid if not loaded
