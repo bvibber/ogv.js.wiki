@@ -84,21 +84,33 @@ High-level wrapper for demuxer interface, with packet queues for active tracks.
 * init():Promise
 * close()
 
+## OGVInputStream
+
+Replacement interface for StreamFile; an instance is passed into the demuxer instead of shoving data into the demuxer from the outside. If feeding data is desired, create a suitable OGVInputStream wrapper for your buffers!
+
+* seekable: boolean - true if stream can be seeked
+* eof: boolean - true if reached end of file
+* offset: number - current byte offset of reader
+* length: number - byte length of file, or NaN for unknown
+* bytesAvailable: number - count of available buffered bytes that can be read synchronously from the current position
+* processing: boolean - true if currently waiting on an async operation
+* read(nbytes):Promise&lt;ArrayBuffer> - wait until eof or nbytes are available and return next data
+* readSync(nbytes):ArrayBuffer - read up to nbytes from buffer and return immediately
+* seek(offset):Promise - seek to the target offset from the beginning of the file, if seekable
+* abort(): abort any ongoing network activity
+
 ## OGVDemuxer
 
 Low-level demuxer interface for format support to implement.
 
-* loadedMetadata: Boolean
-* duration: number
+* loaded: boolean - true if headers obtained
+* duration: number - duration in seconds if known, or NaN if unknown, or +Infinity if livestream
 * tracks: Array&lt;OGVTrackInfo>
-* onpacket: function(event:Event)|null
-* processing:boolean
-* seekable:boolean
-* init():Promise
-* process(data:ArrayBuffer):Promise&lt;more:boolean>
- * accept input data and send any demuxed packets out via the 'packet' event
- * specify the 'more' response better, maybe replace it
-* getKeypointOffset(timeSeconds:number):Promise&lt;byteOffset:number>
+* processing: boolean - true if currently waiting on an async operation
+* seekable: boolean - true if the data stream should be seekable *and* the underlying input stream is seekable
+* init(OGVInputStream):Promise
+* demux(): Promise&lt;Array&lt;OGVPacket>>
+* seek(targetTime): Promise&lt:actualTime:number>
 * flush():Promise
 * close()
 
