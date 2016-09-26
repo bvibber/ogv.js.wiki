@@ -25,27 +25,36 @@
 * u: YUVPlane
 * v: YUVPlane
  * replace old bytesY, strideY, etc
-* isDuplicate: Boolean
- * hint that frame may not need to be redrawn (used for Theora)
- * dunno about this one, not specced in yuv-buffer yet
+
+## OGVFrameBuffer extends YUVFrame
+
+* timestamp: number
 
 ## OGVAudioFormat
 
 * channels: number
 * rate: number
 
-## OGVAudioBuffer
+## AudioBuffer
+
+outsourced to audio-feeder package
 
 * Array&lt;Float32Array>
+
+## OGVAudioBuffer
+
+Wrapper for raw audio data to allow discontinuous audio tracks.
+
+* data: AudioBuffer
+* timestamp: number - in seconds
 
 ## OGVPacket
 
 * data: ArrayBuffer
 * timestamp: number
- * clarify whether this is start timestamp or end timestamp?
- * may want both
-* isHeader: boolean
-* isKey: boolean
+ * use start timestamp, not end timestamp
+* header: boolean - true if this is a header packet
+* keyframe: boolean - true if this is a valid start point for decoding
 * trackId: number
 
 ## OGVTrackInfo
