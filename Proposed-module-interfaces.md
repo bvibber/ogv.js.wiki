@@ -89,17 +89,19 @@ todo: add metadata info?
 
 ## OGVPacketReader
 
-High-level wrapper for demuxer interface, with packet queues for active tracks.
+High-level wrapper for demuxer interface, with packet queues for active tracks. See details on OGVDemuxer for everything but audio/video.
 
 * audio:OGVPacketQueue|null
  * merge old hasAudio/audioReady/audioCodec/audioTimestamp/dequeueAudioPacket()
 * video:OGVPacketQueue|null
  * merge old hasVideo/frameReady/videoCodec/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
-* processing:boolean
 * seekable:boolean
+* loaded:boolean
 * init(demuxer:OGVDemuxer):Promise
 * demux():Promise
+* demuxing:boolean
 * seek(targetTime:number):Promise&lt;actualTime:number>
+* seeking:boolean
 * close()
 
 ## OGVInputStream
