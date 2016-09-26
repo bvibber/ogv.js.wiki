@@ -63,52 +63,23 @@ An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
  * true if this is a header packet
 * keyframe: boolean
  * true if this is a valid start point for decoding
-* trackId: number
 
-## OGVTrackInfo
-* trackId: number
-* type:string
- * "audio", "video", "other"
+# Interfaces
+
+## OGVTrackState
+
+Opaque wrapper interface to per-track info & packet queue in the demuxer. Implementation of the queue and interface is up to the demuxer. Note that an OGVTrackState may start its life with header packets already queued up!
+
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
-* headers: Array&lt;OGVPacket>
- * any necessary header packets from start of stream
- * for Ogg this may be just the BOS packet
- * for WebM this is the 'codec private data', for instance the 3 blobs for Vorbis
-
-todo: add metadata info?
-
-# Classes
-
-## OGVPacketQueue
-
-* length:number
 * peek():OGVPacket
  * returns the next available packet without removing it from the queue
- * throws if no packets available
+ * returns null if no packets available
 * next():OGVPacket
  * returns the next available packet and removes it from the queue
- * throws if no packets available
-* push(packet:OGVPacket)
+ * returns null if no packets available
 
-## OGVPacketReader
-
-High-level wrapper for demuxer interface, with packet queues for active tracks. See details on OGVDemuxer for everything but audio/video.
-
-* audio:OGVPacketQueue|null
- * merge old hasAudio/audioReady/audioCodec/audioTimestamp/dequeueAudioPacket()
-* video:OGVPacketQueue|null
- * merge old hasVideo/frameReady/videoCodec/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
-* tracks:Array&lt;OGVTrackInfo>
-* seekable:boolean
-* loaded:boolean
-* init(demuxer:OGVDemuxer):Promise
-* demux():Promise
- * like OGVDemuxer.demux() except it appends packets to the audio or video packet queue
-* demuxing:boolean
-* seek(targetTime:number):Promise&lt;actualTime:number>
-* seeking:boolean
-* close()
+Tags, comments, metadata?
 
 ## OGVInputStream
 
@@ -154,21 +125,23 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
  * true once init() succeeds and metadata is loaded
 * duration: number
  * duration in seconds if known, or NaN if unknown, or +Infinity if livestream
-* tracks: Array&lt;OGVTrackInfo>
- * list of available tracks and their metadata
+* audio: OGVTrackState|null
+ * null if no audio track, or an OGVTrack with info & packet queue
+* video: OGVTrackState|null
+ * null if no video track, or an OGVTrack with info & packet queue
 * seekable: boolean
  * true if the data stream looks seekable *and* the underlying input stream is seekable
 * eof: boolean
  * true if at end of data stream
  * may change state from init() or nextPacket() calls
 * init(OGVInputStream):Promise
- * read enough metadata on the stream to determine which tracks are available and read their header packets.
+ * read enough metadata on the stream to determine which tracks are available and queue up their header packets.
  * invalid if loaded
  * loaded, duration, tracks, seekable will be filled out on success
-* demux(): Promise&lt;OGVPacket|null>
- * demux until next packet or end of stream
+* demux(): Promise
+ * demux until next packet or end of stream; queue them into audio & video OGVTrackState objects
  * packet may be from any track
- * if end of input stream reached, return null and set eof
+ * if end of input stream reached, set eof
  * invalid if already demuxing or seeking
 * demuxing: boolean
  * true if a demuxing operation is in progress
@@ -212,11 +185,11 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 ## OGVVideoDecoder
 * loaded: boolean
 * format: YUVFormat|null
-* init(trackInfo:OGVTrackInfo): Promise
+* init(track:OGVTrackState) Promise
  * invalid if loaded
  * if using a background thread, this is the time to launch it
  * loaded, format will be filled out after successful completion
- * initial header packets provided by the demuxer in trackInfo.headers
+ * initial header packets may be provided by the demuxer in the track state, but must already have been demuxed
 * decode(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer|null>
  * decode a packet into a frame asynchronously
  * invalid if not loaded
