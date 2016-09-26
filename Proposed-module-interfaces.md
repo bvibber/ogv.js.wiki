@@ -71,6 +71,7 @@ An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
  * "audio", "video", "other"
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
+
 todo: add metadata info?
 
 # Classes
@@ -174,15 +175,18 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * loaded: boolean
 * format: OGVAudioFormat|null
 * init(trackInfo:OGVTrackInfo): Promise
- * header packets provided by the demuxer in the OGVTrackInfo
- * loaded and format will be filled out after successful completion
-* decode(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer>
- * invalid if not loaded
+ * if using a background thread, this is the time to launch it
+ * loaded will be true after successful completion
+ * format might not be filled out until headers are processed!
+* decode(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer|null>
  * decode a packet into a frame asynchronously
+ * invalid if not loaded
+ * headers may return null instead of a buffer...
+ * headers may occur in the middle of a stream in cases such as Ogg chaining! this should reinitialize the decoder.
  * calls may be stacked/pipelined!
 * flush():Promise
- * invalid if not loaded
  * clear state and prepare for a seek or other reset
+ * invalid if not loaded
  * cancels any prior decode() calls
 * close():void
  * free any resources, terminate any threads
@@ -192,11 +196,15 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * loaded: boolean
 * format: YUVFormat|null
 * init(trackInfo:OGVTrackInfo): Promise
- * header packets provided by the demuxer in the OGVTrackInfo
- * loaded and format will be filled out after successful completion
-* decode(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer>
- * invalid if not loaded
+ * if using a background thread, this is the time to launch it
+ * loaded will be true after successful completion
+ * format might not be filled out until headers are processed!
+* decode(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer|null>
  * decode a packet into a frame asynchronously
+ * invalid if not loaded
+ * headers and duplicate frames may return null instead of a frame...
+ * headers may occur in the middle of a stream in cases such as Ogg chaining! this should reinitialize the decoder.
+ * headers may update the format property... so may regular packets, for instance for VP8 and VP9 frame size may change.
  * calls may be stacked/pipelined!
 * flush():Promise
  * invalid if not loaded
