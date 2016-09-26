@@ -115,7 +115,7 @@ Things like network setup and details of buffering are done outside this interfa
 * offset: number
  * current byte offset of reader
 * length: number
- * byte length of file, or NaN for unknown
+ * byte length of file, or -1 for unknown
 * bytesAvailable: number
  * count of available buffered bytes that can be read synchronously from the current position
 * expect(nbytes):Promise
