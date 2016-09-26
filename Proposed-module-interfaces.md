@@ -16,6 +16,10 @@
 * bytes: UInt8Array
 * stride: number
 
+## OGVVideoFormat
+
+-> extends YUVFormat
+
 ## YUVFrame
 
 -> outsourced to [yuv-buffer](https://github.com/brion/yuv-buffer) module:
@@ -72,6 +76,11 @@ Opaque wrapper interface to per-track info & packet queue in the demuxer. Implem
 
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
+* type:string
+ * "video" or "audio"
+* format:OGVAudioFormat|OGVVideoFormat
+ * track format as reported by the container format or initial header packets
+ * beware that actual decoded data may vary in format, such as in VP8/VP9 frame size changes in WebM
 * peek():OGVPacket
  * returns the next available packet without removing it from the queue
  * returns null if no packets available
@@ -99,19 +108,20 @@ Things like network setup and details of buffering are done outside this interfa
 * bytesAvailable: number
  * count of available buffered bytes that can be read synchronously from the current position
  * may be 0!
-* expect(nbytes): Promise
+* buffer(nbytes): Promise
  * wait until at least nbytes are available in the buffer or eof
- * invalid if seeking or expecting
-* expecting: boolean
- * true if an expect operation is in progress
+ * invalid if seeking or buffering
+* buffering: boolean
+ * true if a buffer() operation is in progress
 * read(nbytes): ArrayBuffer
  * read up to nbytes from buffer and return immediately
  * if less than nbytes are available due to eof or limited buffer, will return fewer -- even 0
  * may change offset, eof state
+ * invalid if seeking or buffering
 * seek(offset): Promise
  * seek to the target offset from the beginning of the file, if seekable
  * may change offset, eof state
- * if any expect() or seek() calls are in progress, this will abort them and reject their promises.
+ * if any buffer() or seek() calls are in progress, this will abort them and reject their promises.
 * seeking: boolean
  * true if a seek operation is in progress
 * close()
@@ -162,14 +172,13 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 ## OGVAudioDecoder
 
 * loaded: boolean
-* format: OGVAudioFormat|null
 * init(trackInfo:OGVTrackInfo): Promise
  * invalid if loaded
  * if using a background thread, this is the time to launch it
- * loaded, format will be filled out after successful completion
+ * loaded will be true after successful completion
  * initial header packets may be provided by the demuxer in the track state, but must already have been demuxed
 * decode(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer|null>
- * decode a packet into a frame asynchronously
+ * decode a packet into raw audio data asynchronously
  * invalid if not loaded
  * headers may return null instead of a buffer...
  * headers may occur in the middle of a stream in cases such as Ogg chaining! this should reinitialize the decoder.
@@ -184,18 +193,17 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 
 ## OGVVideoDecoder
 * loaded: boolean
-* format: YUVFormat|null
 * init(track:OGVTrackState) Promise
  * invalid if loaded
  * if using a background thread, this is the time to launch it
- * loaded, format will be filled out after successful completion
+ * loaded will be filled out after successful completion
  * initial header packets may be provided by the demuxer in the track state, but must already have been demuxed
 * decode(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer|null>
  * decode a packet into a frame asynchronously
  * invalid if not loaded
  * headers and duplicate frames may return null instead of a frame...
  * headers may occur in the middle of a stream in cases such as Ogg chaining! this should reinitialize the decoder.
- * headers may update the format property... so may regular packets, for instance for VP8 and VP9 frame size may change.
+ * beware that video format of decoded frames may vary, in cases like Ogg chaining or VP8/VP9 variable frame sizes.
  * calls may be stacked/pipelined!
 * flush():Promise
  * clear state and prepare for a seek or other reset
