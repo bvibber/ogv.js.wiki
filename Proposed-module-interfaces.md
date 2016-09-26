@@ -71,6 +71,10 @@ An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
  * "audio", "video", "other"
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
+* headers: Array&lt;OGVPacket>
+ * any necessary header packets from start of stream
+ * for Ogg this may be just the BOS packet
+ * for WebM this is the 'codec private data', for instance the 3 blobs for Vorbis
 
 todo: add metadata info?
 
@@ -178,8 +182,8 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * format: OGVAudioFormat|null
 * init(trackInfo:OGVTrackInfo): Promise
  * if using a background thread, this is the time to launch it
- * loaded will be true after successful completion
- * format might not be filled out until headers are processed!
+ * loaded, format will be filled out after successful completion
+ * initial header packets provided by the demuxer in trackInfo.headers
 * decode(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer|null>
  * decode a packet into a frame asynchronously
  * invalid if not loaded
@@ -199,8 +203,8 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * format: YUVFormat|null
 * init(trackInfo:OGVTrackInfo): Promise
  * if using a background thread, this is the time to launch it
- * loaded will be true after successful completion
- * format might not be filled out until headers are processed!
+ * loaded, format will be filled out after successful completion
+ * initial header packets provided by the demuxer in trackInfo.headers
 * decode(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer|null>
  * decode a packet into a frame asynchronously
  * invalid if not loaded
