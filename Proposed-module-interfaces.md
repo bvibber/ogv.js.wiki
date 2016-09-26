@@ -54,7 +54,8 @@
  * "audio", "video"
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
-
+* headers:Array&lt;OGVPacket>
+ * any header packets needed for initialization
 todo: add metadata info?
 
 # Classes
@@ -117,21 +118,22 @@ Low-level demuxer interface for format support to implement.
 
 ## OGVAudioDecoder
 
-* loadedMetadata : Boolean
+* loaded: boolean
 * format: OGVAudioFormat|null
-* init(): Promise
-* processHeader(packet:OGVPacket):Promise
-* processAudio(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer>
+* init(trackInfo:OGVTrackInfo): Promise
+ * header packets provided by the demuxer in the OGVTrackInfo
+ * loaded and format will be filled out after successful completion
+* decode(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer>
 * flush():Promise
 * close():void
 
 ## OGVVideoDecoder
-* loadedMetadata: Boolean
+* loaded: boolean
 * format: OGVVideoFormat|null
-* init(): Promise
-* processHeader(packet:OGVPacket):Promise
- * on last header packet, loadedMetadata will roll over to true and format will be filled out
-* processFrame(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer>
- * question: is it safe to keep these around?
-* flush():Promise
+* init(trackInfo:OGVTrackInfo)Promise
+ * header packets provided by the demuxer in the OGVTrackInfo
+ * loaded and format will be filled out after successful completion
+* decode(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer>
+ * decode a packet into a frame asynchronously
+* flush():Promise - clear state and prepare for a seek or other reset
 * close():void
