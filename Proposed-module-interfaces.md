@@ -87,7 +87,7 @@ High-level wrapper for demuxer interface, with packet queues for active tracks.
 
 ## OGVInputStream
 
-Replacement interface for StreamFile; an instance is passed into the demuxer instead of shoving data into the demuxer from the outside. If feeding data is desired, create a suitable OGVInputStream wrapper for your buffers!
+Replacement interface for StreamFile; an instance is passed into the demuxer instead of shoving data into the demuxer from the outside. If feeding data is desired, create a suitable OGVInputStream wrapper for your buffers! Things like network setup are done outside this interface; the demuxers need to be able to work with MSE analogues and can't assume direct net access.
 
 * seekable: boolean - true if stream can be seeked
 * eof: boolean - true if reached end of file
@@ -105,12 +105,14 @@ Replacement interface for StreamFile; an instance is passed into the demuxer ins
 Low-level demuxer interface for format support to implement.
 
 * loaded: boolean - true if headers obtained
+* eof: boolean - true if at end of data stream
 * duration: number - duration in seconds if known, or NaN if unknown, or +Infinity if livestream
 * tracks: Array&lt;OGVTrackInfo>
 * processing: boolean - true if currently waiting on an async operation
 * seekable: boolean - true if the data stream should be seekable *and* the underlying input stream is seekable
 * init(OGVInputStream):Promise
-* demux(): Promise&lt;Array&lt;OGVPacket>>
+ * loaded, duration, tracks, seekable will be filled out on success
+* nextPacket(): Promise&lt;OGVPacket> - demux until next packet
 * seek(targetTime): Promise&lt:actualTime:number>
 * flush():Promise
 * close()
@@ -129,7 +131,7 @@ Low-level demuxer interface for format support to implement.
 
 ## OGVVideoDecoder
 * loaded: boolean
-* format: OGVVideoFormat|null
+* format: YUVFormat|null
 * init(trackInfo:OGVTrackInfo)Promise
  * header packets provided by the demuxer in the OGVTrackInfo
  * loaded and format will be filled out after successful completion
