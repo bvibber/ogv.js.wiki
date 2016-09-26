@@ -99,10 +99,12 @@ High-level wrapper for demuxer interface, with packet queues for active tracks. 
  * merge old hasAudio/audioReady/audioCodec/audioTimestamp/dequeueAudioPacket()
 * video:OGVPacketQueue|null
  * merge old hasVideo/frameReady/videoCodec/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
+* tracks:Array&lt;OGVTrackInfo>
 * seekable:boolean
 * loaded:boolean
 * init(demuxer:OGVDemuxer):Promise
 * demux():Promise
+ * like OGVDemuxer.demux() except it appends packets to the audio or video packet queue
 * demuxing:boolean
 * seek(targetTime:number):Promise&lt;actualTime:number>
 * seeking:boolean
@@ -122,22 +124,27 @@ Things like network setup and details of buffering are done outside this interfa
 * offset: number
  * current byte offset of reader
 * length: number
- * byte length of file, or -1 for unknown
+ * total byte length of file/buffer, or -1 for unknown
 * bytesAvailable: number
  * count of available buffered bytes that can be read synchronously from the current position
-* expect(nbytes):Promise
+ * may be 0!
+* expect(nbytes): Promise
  * wait until at least nbytes are available in the buffer or eof
- * may change eof state
-* read(nbytes):ArrayBuffer
+ * invalid if seeking or expecting
+* expecting: boolean
+ * true if an expect operation is in progress
+* read(nbytes): ArrayBuffer
  * read up to nbytes from buffer and return immediately
  * if less than nbytes are available due to eof or limited buffer, will return fewer -- even 0
- * may change eof state
-* seek(offset):Promise
+ * may change offset, eof state
+* seek(offset): Promise
  * seek to the target offset from the beginning of the file, if seekable
- * may change eof state
+ * may change offset, eof state
+ * if any expect() or seek() calls are in progress, this will abort them and reject their promises.
 * seeking: boolean
  * true if a seek operation is in progress
-* abort(): abort any ongoing network activity
+* close()
+ * close resources and cancel all operations
 
 ## OGVDemuxer
 
@@ -155,6 +162,8 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
  * true if at end of data stream
  * may change state from init() or nextPacket() calls
 * init(OGVInputStream):Promise
+ * read enough metadata on the stream to determine which tracks are available and read their header packets.
+ * invalid if loaded
  * loaded, duration, tracks, seekable will be filled out on success
 * demux(): Promise&lt;OGVPacket|null>
  * demux until next packet or end of stream
@@ -166,14 +175,15 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * seek(targetTime): Promise&lt:actualTime:number>
  * seek to a keyframe point at or before the target time
  * (higher-level code will be responsible for further decoding to an exact time)
- * only valid after loaded.
- * if currently seeking or demuxing, this should cancel the previous operations, rejecting their promises. (The underlying demuxer is free to load as much data as it wants though, for instance to finish loading partially-loaded index cues before going on to complete the target seek)
+ * invalid if not loaded
+ * invalid if not seekable
+ * cancels any prior demux(), seek() calls, rejecting their promises. (The underlying demuxer is free to load as much data as it wants though, for instance to finish loading partially-loaded index cues before going on to complete the target seek)
  * unset eof if necessary!
 * seeking: boolean
  * true if a seek operation is in progress
 * close()
  * free any resources, terminate any threads
- * cancels any prior decode() calls
+ * cancels any prior init(), demux(), seek() calls
 
 
 ## OGVAudioDecoder
@@ -181,6 +191,7 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * loaded: boolean
 * format: OGVAudioFormat|null
 * init(trackInfo:OGVTrackInfo): Promise
+ * invalid if loaded
  * if using a background thread, this is the time to launch it
  * loaded, format will be filled out after successful completion
  * initial header packets provided by the demuxer in trackInfo.headers
@@ -193,15 +204,16 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * flush():Promise
  * clear state and prepare for a seek or other reset
  * invalid if not loaded
- * cancels any prior decode() calls
+ * cancels any prior decode(), flush() calls
 * close():void
  * free any resources, terminate any threads
- * cancels any prior decode() calls
+ * cancels any prior init(), decode(), flush() calls
 
 ## OGVVideoDecoder
 * loaded: boolean
 * format: YUVFormat|null
 * init(trackInfo:OGVTrackInfo): Promise
+ * invalid if loaded
  * if using a background thread, this is the time to launch it
  * loaded, format will be filled out after successful completion
  * initial header packets provided by the demuxer in trackInfo.headers
@@ -213,9 +225,9 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
  * headers may update the format property... so may regular packets, for instance for VP8 and VP9 frame size may change.
  * calls may be stacked/pipelined!
 * flush():Promise
- * invalid if not loaded
  * clear state and prepare for a seek or other reset
- * cancels any prior decode() calls
+ * invalid if not loaded
+ * cancels any prior decode(), flush() calls
 * close():void
  * free any resources, terminate any threads
- * cancels any prior decode() calls
+ * cancels any prior init(), decode(), flush() calls
