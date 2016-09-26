@@ -26,7 +26,9 @@
 * v: YUVPlane
  * replace old bytesY, strideY, etc
 
-## OGVFrameBuffer extends YUVFrame
+## OGVFrameBuffer
+
+-> extends YUVFrame
 
 * timestamp: number
 
@@ -43,11 +45,12 @@ outsourced to audio-feeder package
 
 ## OGVAudioBuffer
 
-Wrapper for raw audio data to allow discontinuous audio tracks and other fun things.
+Wrapper for raw audio data to potentially allow discontinuous audio tracks, changing audio formats and other fun things.
 
 * data: AudioBuffer
 * format: OGVAudioFormat
-* timestamp: number - in seconds
+* timestamp: number
+ * start time in seconds
 
 ## OGVPacket
 
@@ -55,9 +58,11 @@ An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
 
 * data: ArrayBuffer
 * timestamp: number
- * use start timestamp, not end timestamp
-* header: boolean - true if this is a header packet
-* keyframe: boolean - true if this is a valid start point for decoding
+ * use start timestamp, not Ogg-style end timestamp
+* header: boolean
+ * true if this is a header packet
+* keyframe: boolean
+ * true if this is a valid start point for decoding
 * trackId: number
 
 ## OGVTrackInfo
@@ -66,8 +71,6 @@ An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
  * "audio", "video", "other"
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
-* headers:Array&lt;OGVPacket>
- * any header packets needed for initialization
 todo: add metadata info?
 
 # Classes
