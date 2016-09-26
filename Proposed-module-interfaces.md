@@ -103,10 +103,12 @@ High-level wrapper for demuxer interface, with packet queues for active tracks.
 
 ## OGVInputStream
 
-Abstraction for a readable, optionally seekable byte input stream that can be read asynchronously. An instance is passed into the demuxer instead of shoving data into the demuxer from the outside. If feeding data is desired, create a suitable OGVInputStream wrapper for your buffers! Things like network setup are done outside this interface; the demuxers need to be able to work with MSE analogues and can't assume direct net access.
+Abstraction for a readable, optionally seekable, buffered byte input stream that can be read asynchronously. An instance is passed into the demuxer instead of shoving data into the demuxer from the outside. If feeding data is desired, create a suitable OGVInputStream wrapper for your buffers!
+
+Things like network setup and details of buffering are done outside this interface; the demuxers need to be able to work with MSE analogues and can't assume direct net access.
 
 * seekable: boolean
- * true if stream can be seeked
+ * true if underlying stream can be seeked
 * eof: boolean
  * true if reached end of file
  * may change state during read() or seek()
@@ -116,18 +118,18 @@ Abstraction for a readable, optionally seekable byte input stream that can be re
  * byte length of file, or NaN for unknown
 * bytesAvailable: number
  * count of available buffered bytes that can be read synchronously from the current position
-* processing: boolean
- * true if currently waiting on an async operation
-* await(nbytes):Promise
- * wait until nbytes are available or eof
+* expect(nbytes):Promise
+ * wait until at least nbytes are available in the buffer or eof
  * may change eof state
 * read(nbytes):ArrayBuffer
  * read up to nbytes from buffer and return immediately
- * if less than nbytes are available
+ * if less than nbytes are available due to eof or limited buffer, will return fewer -- even 0
  * may change eof state
 * seek(offset):Promise
  * seek to the target offset from the beginning of the file, if seekable
  * may change eof state
+* seeking: boolean
+ * true if a seek operation is in progress
 * abort(): abort any ongoing network activity
 
 ## OGVDemuxer
@@ -147,16 +149,20 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
  * may change state from init() or nextPacket() calls
 * init(OGVInputStream):Promise
  * loaded, duration, tracks, seekable will be filled out on success
-* nextPacket(): Promise&lt;OGVPacket|null>
+* demux(): Promise&lt;OGVPacket|null>
  * demux until next packet or end of stream
  * packet may be from any track
  * if end of input stream reached, return null and set eof
+* demuxing: boolean
+ * true if a demuxing operation is in progress
 * seek(targetTime): Promise&lt:actualTime:number>
  * seek to a keyframe point at or before the target time
  * (higher-level code will be responsible for further decoding to an exact time)
  * only valid after loaded.
  * if currently seeking, this should cancel the previous seek, rejecting its promise. (The underlying demuxer is free to load as much data as it wants though, for instance to finish loading partially-loaded index cues before going on to complete the target seek)
  * unset eof if necessary!
+* seeking: boolean
+ * true if a seek operation is in progress
 * close()
  * free any resources, terminate any threads
  * cancels any prior decode() calls
