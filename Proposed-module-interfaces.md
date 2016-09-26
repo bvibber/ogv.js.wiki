@@ -43,12 +43,15 @@ outsourced to audio-feeder package
 
 ## OGVAudioBuffer
 
-Wrapper for raw audio data to allow discontinuous audio tracks.
+Wrapper for raw audio data to allow discontinuous audio tracks and other fun things.
 
 * data: AudioBuffer
+* format: OGVAudioFormat
 * timestamp: number - in seconds
 
 ## OGVPacket
+
+An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
 
 * data: ArrayBuffer
 * timestamp: number
@@ -60,7 +63,7 @@ Wrapper for raw audio data to allow discontinuous audio tracks.
 ## OGVTrackInfo
 * trackId: number
 * type:string
- * "audio", "video"
+ * "audio", "video", "other"
 * codec:string
  * "theora", "v8", "vorbis", "opus", etc
 * headers:Array&lt;OGVPacket>
@@ -84,47 +87,76 @@ todo: add metadata info?
 
 High-level wrapper for demuxer interface, with packet queues for active tracks.
 
-* demuxer: OGVDemuxer
 * audio:OGVPacketQueue|null
  * merge old hasAudio/audioReady/audioCodec/audioTimestamp/dequeueAudioPacket()
 * video:OGVPacketQueue|null
  * merge old hasVideo/frameReady/videoCodec/frameTimestamp/keyframeTimestamp/dequeueVideoPacket()
 * processing:boolean
 * seekable:boolean
-* init():Promise
+* init(demuxer:OGVDemuxer):Promise
+* demux():Promise
+* seek(targetTime:number):Promise&lt;actualTime:number>
 * close()
 
 ## OGVInputStream
 
-Replacement interface for StreamFile; an instance is passed into the demuxer instead of shoving data into the demuxer from the outside. If feeding data is desired, create a suitable OGVInputStream wrapper for your buffers! Things like network setup are done outside this interface; the demuxers need to be able to work with MSE analogues and can't assume direct net access.
+Abstraction for a readable, optionally seekable byte input stream that can be read asynchronously. An instance is passed into the demuxer instead of shoving data into the demuxer from the outside. If feeding data is desired, create a suitable OGVInputStream wrapper for your buffers! Things like network setup are done outside this interface; the demuxers need to be able to work with MSE analogues and can't assume direct net access.
 
-* seekable: boolean - true if stream can be seeked
-* eof: boolean - true if reached end of file
-* offset: number - current byte offset of reader
-* length: number - byte length of file, or NaN for unknown
-* bytesAvailable: number - count of available buffered bytes that can be read synchronously from the current position
-* processing: boolean - true if currently waiting on an async operation
-* read(nbytes):Promise&lt;ArrayBuffer> - wait until eof or nbytes are available and return next data
-* readSync(nbytes):ArrayBuffer - read up to nbytes from buffer and return immediately
-* seek(offset):Promise - seek to the target offset from the beginning of the file, if seekable
+* seekable: boolean
+ * true if stream can be seeked
+* eof: boolean
+ * true if reached end of file
+ * may change state during read() or seek()
+* offset: number
+ * current byte offset of reader
+* length: number
+ * byte length of file, or NaN for unknown
+* bytesAvailable: number
+ * count of available buffered bytes that can be read synchronously from the current position
+* processing: boolean
+ * true if currently waiting on an async operation
+* await(nbytes):Promise
+ * wait until nbytes are available or eof
+ * may change eof state
+* read(nbytes):ArrayBuffer
+ * read up to nbytes from buffer and return immediately
+ * if less than nbytes are available
+ * may change eof state
+* seek(offset):Promise
+ * seek to the target offset from the beginning of the file, if seekable
+ * may change eof state
 * abort(): abort any ongoing network activity
 
 ## OGVDemuxer
 
-Low-level demuxer interface for format support to implement.
+Low-level demuxer interface for format support plugins to implement. Each OGVDemuxer is given control of an underlying OGVInputStream and can read and seek on it as necessary. Beware that not all input streams are seekable; they may represent live streams that cannot be seeked on, or an append-only series of buffers as with Media Source Extensions.
 
-* loaded: boolean - true if headers obtained
-* eof: boolean - true if at end of data stream
-* duration: number - duration in seconds if known, or NaN if unknown, or +Infinity if livestream
+* loaded: boolean
+ * true once init() succeeds and metadata is loaded
+* duration: number
+ * duration in seconds if known, or NaN if unknown, or +Infinity if livestream
 * tracks: Array&lt;OGVTrackInfo>
-* processing: boolean - true if currently waiting on an async operation
-* seekable: boolean - true if the data stream should be seekable *and* the underlying input stream is seekable
+ * list of available tracks and their metadata
+* seekable: boolean
+ * true if the data stream looks seekable *and* the underlying input stream is seekable
+* eof: boolean
+ * true if at end of data stream
+ * may change state from init() or nextPacket() calls
 * init(OGVInputStream):Promise
  * loaded, duration, tracks, seekable will be filled out on success
-* nextPacket(): Promise&lt;OGVPacket> - demux until next packet
+* nextPacket(): Promise&lt;OGVPacket|null>
+ * demux until next packet or end of stream
+ * packet may be from any track
+ * if end of input stream reached, return null and set eof
 * seek(targetTime): Promise&lt:actualTime:number>
-* flush():Promise
+ * seek to a keyframe point at or before the target time
+ * (higher-level code will be responsible for further decoding to an exact time)
+ * only valid after loaded.
+ * if currently seeking, this should cancel the previous seek, rejecting its promise. (The underlying demuxer is free to load as much data as it wants though, for instance to finish loading partially-loaded index cues before going on to complete the target seek)
+ * unset eof if necessary!
 * close()
+ * free any resources, terminate any threads
+ * cancels any prior decode() calls
 
 
 ## OGVAudioDecoder
@@ -135,16 +167,31 @@ Low-level demuxer interface for format support to implement.
  * header packets provided by the demuxer in the OGVTrackInfo
  * loaded and format will be filled out after successful completion
 * decode(packet:OGVPacket):Promise&lt;buffer:OGVAudioBuffer>
+ * invalid if not loaded
+ * decode a packet into a frame asynchronously
+ * calls may be stacked/pipelined!
 * flush():Promise
+ * invalid if not loaded
+ * clear state and prepare for a seek or other reset
+ * cancels any prior decode() calls
 * close():void
+ * free any resources, terminate any threads
+ * cancels any prior decode() calls
 
 ## OGVVideoDecoder
 * loaded: boolean
 * format: YUVFormat|null
-* init(trackInfo:OGVTrackInfo)Promise
+* init(trackInfo:OGVTrackInfo): Promise
  * header packets provided by the demuxer in the OGVTrackInfo
  * loaded and format will be filled out after successful completion
 * decode(packet:OGVPacket):Promise&lt;frame:OGVFrameBuffer>
+ * invalid if not loaded
  * decode a packet into a frame asynchronously
-* flush():Promise - clear state and prepare for a seek or other reset
+ * calls may be stacked/pipelined!
+* flush():Promise
+ * invalid if not loaded
+ * clear state and prepare for a seek or other reset
+ * cancels any prior decode() calls
 * close():void
+ * free any resources, terminate any threads
+ * cancels any prior decode() calls
