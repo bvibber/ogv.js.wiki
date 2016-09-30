@@ -105,9 +105,10 @@ Things like network setup and details of buffering are done outside this interfa
  * current byte offset of reader
 * length: number
  * total byte length of file/buffer, or -1 for unknown
-* bytesAvailable: number
+* bytesAvailable(max): number
  * count of available buffered bytes that can be read synchronously from the current position
  * may be 0!
+ * pass optional 'max' parameter to reduce search time within cache if you only care about hitting a certain number
 * buffer(nbytes): Promise
  * wait until at least nbytes are available in the buffer or eof
  * invalid if seeking or buffering
