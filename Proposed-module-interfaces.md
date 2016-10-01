@@ -113,8 +113,14 @@ Things like network setup and details of buffering are done outside this interfa
  * wait until at least nbytes are available in the buffer or eof
  * invalid if seeking or buffering
 * buffering: boolean
- * true if a buffer() operation is in progress
+ * true if a buffer() or read() operation is in progress
 * read(nbytes): ArrayBuffer
+ * wait until nbytes are available or eof, then return a buffer via Promise
+ * if eof is reached, will return fewer -- even 0
+ * may wait for buffering
+ * may change offset, eof state
+ * invalid if seeking or buffering
+* readSync(nbytes): ArrayBuffer
  * read up to nbytes from buffer and return immediately
  * if less than nbytes are available due to eof or limited buffer, will return fewer -- even 0
  * may change offset, eof state
