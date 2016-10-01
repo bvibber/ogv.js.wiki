@@ -162,7 +162,7 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
  * invalid if already demuxing or seeking
 * demuxing: boolean
  * true if a demuxing operation is in progress
-* seek(targetTime): Promise&lt:actualTime:number>
+* seek(targetTime): Promise&lt;actualTime:number>
  * seek to a keyframe point at or before the target time
  * (higher-level code will be responsible for further decoding to an exact time)
  * invalid if not loaded
