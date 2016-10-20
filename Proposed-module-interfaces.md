@@ -68,6 +68,15 @@ An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
 * keyframe: boolean
  * true if this is a valid start point for decoding
 
+## OGVTrackInfo
+
+* codec:string
+ * "theora", "v8", "vorbis", "opus", etc
+* type:string
+ * "video" or "audio"
+* headers:Array&lt;OGVPacket>
+ * initial header packets to decode
+
 # Interfaces
 
 ## OGVTrackState
