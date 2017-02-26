@@ -26,6 +26,7 @@ Edge:
 * Atom laptop: 480p
 
 IE:
+* early 2015 MacBook Pro 13: 480p
 * Atom laptop: 240p
 
 This performance sits between the current VP8 performance (with "normal" loop filter used) and the current Theora performance (with Theora's decreased complexity), and in my opinion closes the gap enough that I'd be willing to use VP8 alone, with no Theora version, for adaptive streaming in the future. (Theora requires reapplying header packets when switching resolutions, and Ogg has weird page/packet properties that could make switching streams difficult. VP8 should work with off the shelf dash players, with only slight modifications.)
