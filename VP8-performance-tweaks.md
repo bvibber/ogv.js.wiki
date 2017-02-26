@@ -16,10 +16,10 @@ The recommendation in the spec for "low-power devices" is to encode with the "si
 ## Performance
 
 Safari:
-* early 2015 MacBook Pro 13: 720p
-* iPad Pro 9.7: 720p
-* iPad Air: 480p
-* iPhone 5c: 240p
+* early 2015 MacBook Pro 13: 720p (comfy) / 1080p (barely)
+* iPad Pro 9.7: 720p (comfy) / 1080p (barely)
+* iPad Air: 480p (comfy)
+* iPhone 5c: 240p (moderate)
 
 Edge:
 * Atom laptop: 480p
