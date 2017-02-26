@@ -22,6 +22,7 @@ Safari:
 * iPhone 5c: 240p (moderate)
 
 Edge:
+* early 2015 MacBook Pro 13: 720p (comfy) / 1080p (barely)
 * Atom laptop: 480p
 
 IE:
