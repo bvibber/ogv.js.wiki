@@ -54,6 +54,8 @@ Currently I'm building separate instances of the decoder modules for single-thre
 
 Code on 'mt' branch currently works in Safari and Firefox. Performs well in Safari, indeterminate in Firefox. Doesn't work in Edge, looks like a browser problem.
 
+Note IE 11 will never gain the required interfaces, so can't rely on any boosts for IE here.
+
 ## Performance
 
 VP8 multithreaded decoding provides a noticeable boost to decode speed for 2-core and 2-core/4-thread scenarios in Safari Technical Preview on my Mac range:
@@ -62,6 +64,8 @@ VP8 multithreaded decoding provides a noticeable boost to decode speed for 2-cor
 * MacBook Pro 13" Early-2015 - Core i7 fifth-gen (?) 3.1 GHz (2-core/4-thread) - up to 1080p24
 
 In combination with profile 1 simplified CPU options, sliced encoding & multithreaded decoding provide somewhere in the 20-30% range boost to decode speed (approximate eyeing the graphs), which can take a machine over the line for a resolution boost or reduce the number of dropped frames.
+
+Decode times for VP8 profile 1 + MT decoding are similar to those of single-core Theora decoding, making VP8 even more of an option for ogv.js usage.
 
 Have not tested more than 2 full cores; full quad-core could benefit even more at high resolutions.
 
