@@ -121,17 +121,18 @@ Things like network setup and details of buffering are done outside this interfa
     * wait until at least nbytes are available in the buffer or eof
     * invalid if seeking or buffering
 * buffering: boolean
-    * true if a buffer() or readBytes() operation is in progress
-* readBytes(dest:Uint8Array, cancelToken:Object): Promise&lt;number>
-    * wait until `dest.length` bytes are available or eof, then return the number of bytes read via Promise
-    * if eof is reached, will return fewer -- even 0
-    * may wait for buffering
+    * true if a buffer() operation is in progress
+* readByte():number
+    * immediately read a single byte from buffer and return it, or -1 if no data is available
+    * call buffer(nbytes) first if need to wait for data
     * may change offset, eof state
     * invalid if seeking or buffering
-* readBytesSync(dest:Uint8Array): number
-    * read up to `dest.length` bytes from buffer into `dest` and immediately return the number of bytes read
-    * call buffer() first if need a certain number of bytes
-    * if less than nbytes are available due to eof or limited buffer, will return fewer -- even 0
+* readBytes(dest:Uint8Array, offset:number, nbytes:number): number
+    * immediately read up to `nbytes` bytes from buffer into the given `dest` array, returning the actual number of bytes read
+    * call buffer(nbytes) first if need to wait for data
+    * if offset is left off, 0 is assumed
+    * if nbytes is left off, dest.byteLength - offset is assumed
+    * if eof is reached, will return fewer bytes than asked -- even 0
     * may change offset, eof state
     * invalid if seeking or buffering
 * seek(offset): Promise
