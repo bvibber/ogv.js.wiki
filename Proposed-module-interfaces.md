@@ -160,18 +160,18 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
 * eof: boolean
     * true if at end of data stream
     * may change state from init() or nextPacket() calls
-* init(OGVInputStream):Promise
+* init(stream:OGVInputStream):Promise
     * read enough metadata on the stream to determine which tracks are available and queue up their header packets.
     * invalid if loaded
     * loaded, duration, tracks, seekable will be filled out on success
-* demux(): Promise
+* demux(cancelToken:Object): Promise
     * demux until next packet or end of stream; queue them into audio & video OGVTrackState objects
     * packet may be from any track
     * if end of input stream reached, set eof
     * invalid if already demuxing or seeking
 * demuxing: boolean
     * true if a demuxing operation is in progress
-* seek(targetTime): Promise&lt;actualTime:number>
+* seek(targetTime, cancelToken:Object): Promise&lt;actualTime:number>
     * seek to a keyframe point at or before the target time
     * (higher-level code will be responsible for further decoding to an exact time)
     * invalid if not loaded
