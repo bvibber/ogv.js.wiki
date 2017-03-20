@@ -34,6 +34,7 @@
 -> extends YUVFrame
 
 * timestamp: number
+* duration: number
 
 ## OGVAudioFormat
 
@@ -54,6 +55,7 @@ Wrapper for raw audio data to potentially allow discontinuous audio tracks, chan
 * format: OGVAudioFormat
 * timestamp: number
     * start time in seconds
+* duration: number
 
 ## OGVPacket
 
@@ -62,25 +64,30 @@ An encoded data packet, as retrieved from a demuxer and as sent into a decoder.
 * data: ArrayBuffer
 * timestamp: number
     * use start timestamp, not Ogg-style end timestamp
-* header: boolean
-    * true if this is a header packet
+* duration: number
+    * duration of packet contents in seconds
 * keyframe: boolean
     * true if this is a valid start point for decoding
 
 ## OGVTrackInfo
 
+Internal data structure created by demuxer, passed to decoders for initialization.
+
 * codec:string
     * "theora", "v8", "vorbis", "opus", etc
 * type:string
     * "video" or "audio"
-* headers:Array&lt;OGVPacket>
- * initial header packets to decode
+* headers:Array&lt;ArrayBuffer>
+    * optional codec-specific setup headers
+    * for Ogg formats, this is the header packets
+    * for WebM Vorbis tracks, this is the de-laced Vorbis header data
+    * empty otherwise
 
 # Interfaces
 
 ## OGVTrackState
 
-Opaque wrapper interface to per-track info & packet queue in the demuxer. Implementation of the queue and interface is up to the demuxer. Note that an OGVTrackState may start its life with header packets already queued up!
+Opaque wrapper interface to per-track info & packet queue in the demuxer. Implementation of the queue and interface is up to the demuxer.
 
 * codec:string
     * "theora", "v8", "vorbis", "opus", etc
@@ -135,7 +142,7 @@ Things like network setup and details of buffering are done outside this interfa
     * if eof is reached, will return fewer bytes than asked -- even 0
     * may change offset, eof state
     * invalid if seeking or buffering
-* seek(offset): Promise
+* seek(offset, cancelToken): Promise
     * seek to the target offset from the beginning of the file, if seekable
     * may change offset, eof state
     * if any buffer() or seek() calls are in progress, this will abort them and reject their promises.
