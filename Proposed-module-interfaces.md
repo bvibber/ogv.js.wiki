@@ -124,7 +124,7 @@ Things like network setup and details of buffering are done outside this interfa
     * count of available buffered bytes that can be read synchronously from the current position
     * may be 0!
     * pass optional 'max' parameter to reduce search time within cache if you only care about hitting a certain number
-* buffer(nbytes:number, cancelToken:Object): Promise
+* buffer(nbytes:number): Promise
     * wait until at least nbytes are available in the buffer or eof
     * invalid if seeking or buffering
 * buffering: boolean
@@ -142,14 +142,18 @@ Things like network setup and details of buffering are done outside this interfa
     * if eof is reached, will return fewer bytes than asked -- even 0
     * may change offset, eof state
     * invalid if seeking or buffering
-* seek(offset, cancelToken): Promise
+* seek(offset): Promise
     * seek to the target offset from the beginning of the file, if seekable
     * may change offset, eof state
     * if any buffer() or seek() calls are in progress, this will abort them and reject their promises.
 * seeking: boolean
     * true if a seek operation is in progress
+* abort()
+    * cancel ongoing buffer or seek operation
+    * can still use the object to trigger more reads
 * close()
-    * close resources and cancel all operations
+    * cancel all operations and close resources
+    * can no longer use the object!
 
 ## OGVDemuxer
 
@@ -172,14 +176,14 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
     * read enough metadata on the stream to determine which tracks are available and queue up their header packets.
     * invalid if loaded
     * loaded, duration, tracks, seekable will be filled out on success
-* demux(cancelToken:Object): Promise
+* demux(): Promise
     * demux until next packet or end of stream; queue them into audio & video OGVTrackState objects
     * packet may be from any track
     * if end of input stream reached, set eof
     * invalid if already demuxing or seeking
 * demuxing: boolean
     * true if a demuxing operation is in progress
-* seek(targetTime, cancelToken:Object): Promise&lt;actualTime:number>
+* seek(targetTime): Promise&lt;actualTime:number>
     * seek to a keyframe point at or before the target time
     * (higher-level code will be responsible for further decoding to an exact time)
     * invalid if not loaded
@@ -188,10 +192,13 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
     * unset eof if necessary!
 * seeking: boolean
     * true if a seek operation is in progress
+* abort()
+    * cancel any ongoing demux(), seek() calls
+    * may call abort() on the underlying OGVInputStream
+    * can issue additional seek() calls afterwards, at which point may call demux() again
 * close()
     * free any resources, terminate any threads
-    * cancels any prior init(), demux(), seek() calls
-
+    * cancels any ongoing init(), demux(), seek() calls
 
 ## OGVAudioDecoder
 
