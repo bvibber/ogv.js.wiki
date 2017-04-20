@@ -120,7 +120,7 @@ Things like network setup and details of buffering are done outside this interfa
     * current byte offset of reader
 * length: number
     * total byte length of file/buffer, or -1 for unknown
-* bytesAvailable(max): number
+* bytesAvailable(max:number=Infinity): number
     * count of available buffered bytes that can be read synchronously from the current position
     * may be 0!
     * pass optional 'max' parameter to reduce search time within cache if you only care about hitting a certain number
@@ -129,23 +129,18 @@ Things like network setup and details of buffering are done outside this interfa
     * invalid if seeking or buffering
 * buffering: boolean
     * true if a buffer() operation is in progress
-* readByte():number
-    * immediately read a single byte from buffer and return it, or -1 if no data is available
-    * call buffer(nbytes) first if need to wait for data
-    * may change offset, eof state
-    * invalid if seeking or buffering
-* readBytes(dest:Uint8Array, offset:number, nbytes:number): number
-    * immediately read up to `nbytes` bytes from buffer into the given `dest` array, returning the actual number of bytes read
-    * call buffer(nbytes) first if need to wait for data
-    * if offset is left off, 0 is assumed
-    * if nbytes is left off, dest.byteLength - offset is assumed
+* readBytes(dest:Uint8Array): number
+    * immediately read `bytesAvailable(dest.byteLength)` bytes from buffer into the given `dest` array, returning the actual number of bytes read
+    * call `buffer(dest.byteLength)` first if need to wait for data
     * if eof is reached, will return fewer bytes than asked -- even 0
     * may change offset, eof state
     * invalid if seeking or buffering
 * seek(offset): Promise
     * seek to the target offset from the beginning of the file, if seekable
     * may change offset, eof state
-    * if any buffer() or seek() calls are in progress, this will abort them and reject their promises.
+    * invalid if seeking or buffering
+    * invalid if not seekable
+    * aborts any prior running download, may start a new one
 * seeking: boolean
     * true if a seek operation is in progress
 * abort()
