@@ -96,12 +96,6 @@ Opaque wrapper interface to per-track info & packet queue in the demuxer. Implem
 * format:OGVAudioFormat|OGVVideoFormat
     * track format as reported by the container format or initial header packets
     * beware that actual decoded data may vary in format, such as in VP8/VP9 frame size changes in WebM
-* peek():OGVPacket
-    * returns the next available packet without removing it from the queue
-    * returns null if no packets available
-* next():OGVPacket
-    * returns the next available packet and removes it from the queue
-    * returns null if no packets available
 
 Tags, comments, metadata?
 
@@ -171,9 +165,14 @@ Low-level demuxer interface for format support plugins to implement. Each OGVDem
     * read enough metadata on the stream to determine which tracks are available and queue up their header packets.
     * invalid if loaded
     * loaded, duration, tracks, seekable will be filled out on success
-* demux(): Promise
-    * demux until next packet or end of stream; queue them into audio & video OGVTrackState objects
-    * packet may be from any track
+* demuxAudio(): Promise&lt;OGVPacket>
+    * demux until next audio packet or end of stream
+    * resolves with the packet, or null if eof
+    * if end of input stream reached, set eof
+    * invalid if already demuxing or seeking
+* demuxVideo(): Promise&lt;OGVPacket>
+    * demux until next video packet or end of stream
+    * resolves with the packet, or null if eof
     * if end of input stream reached, set eof
     * invalid if already demuxing or seeking
 * demuxing: boolean
